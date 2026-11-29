@@ -1147,7 +1147,7 @@ func take_damage(
 		get_max_hp()
 	)
 
-	play_hit_flash()
+	#play_hit_flash()
 
 	#print(
 		#"PROTECT MUTAGEN DEBUG | Target:",
@@ -1241,7 +1241,7 @@ func take_status_damage(
 		get_max_hp()
 	)
 
-	play_hit_flash()
+	#play_hit_flash()
 
 	print(
 		name,
@@ -1272,85 +1272,85 @@ func take_status_damage(
 		die()
 
 
-# ==================================================
-# Hit Feedback
-# ==================================================
-
-func play_hit_flash() -> void:
-
-	var sprite: Sprite2D = null
-
-	# --------------------------------------------------
-	# Find character sprite
-	# --------------------------------------------------
-
-	sprite = get_node_or_null("Sprite2D")
-
-	if sprite == null:
-		sprite = get_node_or_null("EnemySprite")
-
-	if sprite == null:
-		return
-
-	# --------------------------------------------------
-	# Reset existing flash
-	# --------------------------------------------------
-
-	sprite.modulate = Color.WHITE
-
-	# --------------------------------------------------
-	# Create red flash
-	# --------------------------------------------------
-
-	var tween := create_tween()
-
-	tween.tween_property(
-		sprite,
-		"modulate",
-		Color(1.0, 0.75, 0.75),
-		0.04
-	)
-
-	tween.tween_property(
-		sprite,
-		"modulate",
-		Color.WHITE,
-		0.10
-	)
-
-
-# ==================================================
-# Death Feedback
-# ==================================================
-
-func play_death_effect() -> void:
-
-	var sprite: Sprite2D = null
-
-	# --------------------------------------------------
-	# Find Character Sprite
-	# --------------------------------------------------
-
-	sprite = get_node_or_null("Sprite2D")
-
-	if sprite == null:
-		sprite = get_node_or_null("EnemySprite")
-
-	if sprite == null:
-		return
-
-	# --------------------------------------------------
-	# Fade Out
-	# --------------------------------------------------
-
-	var tween := create_tween()
-
-	tween.tween_property(
-		sprite,
-		"modulate:a",
-		0.0,
-		0.25
-	)
+## ==================================================
+## Hit Feedback
+## ==================================================
+#
+#func play_hit_flash() -> void:
+#
+	#var sprite: Sprite2D = null
+#
+	## --------------------------------------------------
+	## Find character sprite
+	## --------------------------------------------------
+#
+	#sprite = get_node_or_null("Sprite2D")
+#
+	#if sprite == null:
+		#sprite = get_node_or_null("EnemySprite")
+#
+	#if sprite == null:
+		#return
+#
+	## --------------------------------------------------
+	## Reset existing flash
+	## --------------------------------------------------
+#
+	#sprite.modulate = Color.WHITE
+#
+	## --------------------------------------------------
+	## Create red flash
+	## --------------------------------------------------
+#
+	#var tween := create_tween()
+#
+	#tween.tween_property(
+		#sprite,
+		#"modulate",
+		#Color(1.0, 0.75, 0.75),
+		#0.04
+	#)
+#
+	#tween.tween_property(
+		#sprite,
+		#"modulate",
+		#Color.WHITE,
+		#0.10
+	#)
+#
+#
+## ==================================================
+## Death Feedback
+## ==================================================
+#
+#func play_death_effect() -> void:
+#
+	#var sprite: Sprite2D = null
+#
+	## --------------------------------------------------
+	## Find Character Sprite
+	## --------------------------------------------------
+#
+	#sprite = get_node_or_null("Sprite2D")
+#
+	#if sprite == null:
+		#sprite = get_node_or_null("EnemySprite")
+#
+	#if sprite == null:
+		#return
+#
+	## --------------------------------------------------
+	## Fade Out
+	## --------------------------------------------------
+#
+	#var tween := create_tween()
+#
+	#tween.tween_property(
+		#sprite,
+		#"modulate:a",
+		#0.0,
+		#0.25
+	#)
 
 
 func die():
@@ -1363,7 +1363,7 @@ func die():
 	)
 
 	# Play death visual
-	play_death_effect()
+	#play_death_effect()
 
 	animal_died.emit()
 
@@ -1375,8 +1375,8 @@ func die():
 
 func is_alive() -> bool:
 	return hp > 0
-	
-	
+
+
 func heal(amount:int):
 
 	var heal_data = {
