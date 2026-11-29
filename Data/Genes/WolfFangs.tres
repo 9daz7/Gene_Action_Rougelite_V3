@@ -14,3 +14,4 @@ description = "wolf fangs"
 attack_bonus = 2
 accuracy_bonus = 2
 move_pool = Array[ExtResource("2_a835o")]([ExtResource("3_a835o"), ExtResource("4_5jcc0")])
+tags = Array[String](["offensive", "bleed"])

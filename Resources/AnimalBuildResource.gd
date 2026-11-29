@@ -81,3 +81,41 @@ func clear_build():
 
 func can_add_gene(gene:GeneResource) -> bool:
 	return used_adaptations + gene.adaptation_cost <= adaptation_limit
+
+
+func get_gene_synergies() -> Dictionary:
+
+	var tag_counts := {}
+
+	for gene in genes:
+
+		if gene == null:
+			continue
+
+		for tag in gene.tags:
+
+			if not tag_counts.has(tag):
+				tag_counts[tag] = 0
+
+			tag_counts[tag] += 1
+
+
+	var general := {}
+	var specific := {}
+
+	for tag in tag_counts:
+
+		if tag_counts[tag] < 2:
+			continue
+
+		if tag.begins_with("category:"):
+			general[tag] = tag_counts[tag]
+
+		elif tag.begins_with("effect:"):
+			specific[tag] = tag_counts[tag]
+
+
+	return {
+		"general": general,
+		"specific": specific
+	}

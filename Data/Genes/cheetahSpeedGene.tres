@@ -17,4 +17,5 @@ slot_type = 4
 defense_bonus = -1
 passive_effects = Array[ExtResource("3_jhq8n")]([ExtResource("6_fp5ls")])
 move_pool = Array[ExtResource("2_fo1xa")]([ExtResource("3_fp5ls"), ExtResource("4_h6x74")])
+tags = Array[String](["speed"])
 metadata/_custom_type_script = "uid://cnlwwn0eoa0pn"

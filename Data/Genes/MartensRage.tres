@@ -14,4 +14,5 @@ description = "Marten rage"
 slot_cost = 0
 passive_effects = Array[ExtResource("4_1ber5")]([ExtResource("5_qqtxa")])
 move_pool = Array[ExtResource("2_qqtxa")]([ExtResource("3_j3cvw")])
+tags = Array[String](["offensive", "physical"])
 metadata/_custom_type_script = "uid://cnlwwn0eoa0pn"
