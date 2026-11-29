@@ -5,15 +5,12 @@ class_name AnimalBase
 # Signals
 # ==================================================
 
-
 signal animal_died
-#signal status_changed(animal)
 
 
 # ==================================================
 # References
 # ==================================================
-
 
 var run_manager: RunManager
 var run_mutagen_manager: RunMutagenManager
@@ -24,21 +21,17 @@ var animal_resource: AnimalResource
 # Initialization
 # ==================================================
 
-
 func initialize(resource: AnimalResource):
 	
 	animal_resource = resource
-	
-	setup_basic_moves()
 
 
 # ==================================================
 # Identity
 # ==================================================
 
-
-func get_display_name() -> String:
-	return name
+#func get_display_name() -> String:
+	#return name
 
 
 # ==================================================
@@ -55,7 +48,6 @@ var base_accuracy := 100
 var base_evasion := 0
 var base_armor := 0
 
-
 # Temporary battle stat modifiers
 var speed_modifier:int = 0
 var attack_modifier:int = 0
@@ -70,7 +62,6 @@ var critical_modifier := 0
 # GENES
 # ==================================================
 
-
 var equipped_genes: Array[GeneResource] = []
 
 var gene_slots := {
@@ -81,7 +72,6 @@ var gene_slots := {
 	GeneResource.SlotType.LIMBS: [],
 	GeneResource.SlotType.GLANDS: []
 }
-
 
 var slot_capacity := {
 	GeneResource.SlotType.MOUTH: 2,
@@ -101,152 +91,75 @@ func get_run_mutagens() -> Array[MutagenResource]:
 	return run_mutagen_manager.get_equipped_mutagens()
 
 
-func add_gene(gene: GeneResource) -> bool:
-
-	if gene == null:
-		return false
-
-	var slot = gene.slot_type
-	var current_list: Array = gene_slots[slot]
-
-	var used_cost := 0
-
-	for g in current_list:
-		used_cost += g.slot_cost
-
-	if used_cost + gene.slot_cost > slot_capacity[slot]:
-		print("No space for gene:", gene.gene_name)
-		return false
-
-	current_list.append(gene)
-
-	gene_slots[slot] = current_list
-
-	equipped_genes.append(gene)
-
-
-	# Add gene passive effects
-	for passive in gene.passive_effects:
-		
-		if passive == null:
-			continue
-
-		if passive.has_method("initialize"):
-			passive.initialize(gene)
-			
-		passive_effects.append(passive)
-
-
-	# Add gene moves
-	for move in gene.move_pool:
-		if move:
-			gene_moves.append(move)
-
-	print(
-		name,
-		" equipped gene:",
-		gene.gene_name
-	)
-
-	return true
+#func add_gene(gene: GeneResource) -> bool:
+#
+	#if gene == null:
+		#return false
+#
+	#var slot = gene.slot_type
+	#var current_list: Array = gene_slots[slot]
+#
+	#var used_cost := 0
+#
+	#for g in current_list:
+		#used_cost += g.slot_cost
+#
+	#if used_cost + gene.slot_cost > slot_capacity[slot]:
+		#print("No space for gene:", gene.gene_name)
+		#return false
+#
+	#current_list.append(gene)
+#
+	#gene_slots[slot] = current_list
+#
+	#equipped_genes.append(gene)
+#
+	## Add gene passive effects
+	#for passive in gene.passive_effects:
+		#
+		#if passive == null:
+			#continue
+#
+		#if passive.has_method("initialize"):
+			#passive.initialize(gene)
+			#
+		#passive_effects.append(passive)
+#
+	#print(
+		#name,
+		#" equipped gene:",
+		#gene.gene_name
+	#)
+#
+	#return true
 
 
-func load_genes(genes:Array):
+#func load_genes(genes:Array):
+#
+	#passive_effects.clear()
+	#equipped_genes.clear()
+#
+	#for slot in gene_slots:
+		#gene_slots[slot].clear()
 
-	passive_effects.clear()
-	equipped_genes.clear()
-	gene_moves.clear()
+	#for gene in genes:
 
-	for slot in gene_slots:
-		gene_slots[slot].clear()
-
-	for gene in genes:
-
-		if gene:
-			add_gene(gene)
-
+		#if gene:
+			#add_gene(gene)
 
 
-func get_synergy_bonus(slot: GeneResource.SlotType) -> int:
-	
-	var genes = gene_slots[slot]
-
-	if genes.size() >= 2:
-		return 1
-
-	return 0
-
-
-# ==================================================
-# MOVES
-# ==================================================
-
-#var learned_moves: Array[MoveResource] = []
-var basic_moves:Array[MoveResource] = []
-var gene_moves:Array[MoveResource] = []
-var selected_moves:Array[MoveResource] = []
-
-
-func setup_basic_moves():
-	
-	basic_moves.clear()
-
-	if animal_resource == null:
-		print("No animal resource")
-		return
-		
-	if not "starter_moves" in animal_resource:
-		print("Animal has no starter moves")
-		return
-
-	for move in animal_resource.starter_moves:
-		
-		if move:
-			basic_moves.append(move)
-		
-			print(
-				name,
-				" learned:",
-				move.move_name
-			)
-
-
-func add_move(move: MoveResource):
-
-	if move == null:
-		return
-
-	selected_moves.append(move)
-
-	print(
-		name,
-		" learned gene move:",
-		move.move_name
-	)
-
-
-func get_move(index: int):
-	
-	var moves = get_battle_moves()
-	
-	if index < 0:
-		return null
-
-	if index >= moves.size():
-		return null
-
-	return moves[index]
-
-
-func get_battle_moves():
-	
-	var moves:Array[MoveResource] = []
-	
-	moves.append_array(basic_moves)
-
-	moves.append_array(selected_moves)
-
-	return moves
+#TODO: Migrate gene synergy bonuses to the current build/gene system.
+# Legacy implementation depended on AnimalBase.gene_slots.
+# Preserve the original concept: two or more genes in the same slot
+# grant a synergy bonus.
+#func get_synergy_bonus(slot: GeneResource.SlotType) -> int:
+	#
+	#var genes = gene_slots[slot]
+#
+	#if genes.size() >= 2:
+		#return 1
+#
+	#return 0
 
 
 # ==================================================
@@ -257,37 +170,14 @@ var passive_effects: Array[PassiveEffect] = []
 var status_effects: Array = []
 
 
-#func process_status_effects():
-#
-	#if not is_alive():
-		#return
-#
-	#for effect in status_effects.duplicate():
-#
-		#if effect == null:
-			#continue
-#
-		#if not is_instance_valid(effect):
-			#continue
-#
-		#if not is_alive():
-			#return
-#
-		#effect.process_turn(
-			#self
-		#)
-
-
 func apply_status_effect(effect:StatusEffect):
 
 	if effect == null:
 		return
 
-
 	# ==========================================
 	# Check for existing status
 	# ==========================================
-
 
 	for existing in status_effects:
 
@@ -341,10 +231,7 @@ func apply_status_effect(effect:StatusEffect):
 			}
 		)
 
-		#status_changed.emit(self)
-
 		return
-
 
 	# ==========================================
 	# First application
@@ -375,8 +262,6 @@ func apply_status_effect(effect:StatusEffect):
 		" applied to ",
 		name
 	)
-
-	#status_changed.emit(self)
 
 
 func remove_status_effect(
@@ -433,33 +318,6 @@ func clear_status_effects() -> void:
 
 		remove_status_effect(effect)
 
-
-#func tick_status_effects():
-#
-	#for effect in status_effects.duplicate():
-#
-		#if effect == null:
-			#continue
-#
-		#if not is_instance_valid(effect):
-			#continue
-#
-		#effect.duration -= 1
-#
-		#print(
-			#name,
-			#" ",
-			#effect.effect_name,
-			#" duration:",
-			#effect.duration
-		#)
-#
-		#if effect.duration <= 0:
-#
-			#remove_status_effect(
-				#effect
-			#)
-#
 
 # ==================================================
 # STATS
@@ -583,12 +441,6 @@ func get_speed() -> int:
 			value
 		)
 
-	#print(
-		#name,
-		#" current speed:",
-		#value
-	#)
-	
 	return value
 
 
@@ -990,44 +842,6 @@ func modify_evasion(amount:int):
 	evasion_modifier += amount
 
 
-#func calculate_hit_chance(
-	#target,
-	#move_accuracy: int
-#) -> int:
-#
-	#if target == null:
-		#return 0
-#
-	#var chance: int = int(get_accuracy())
-#
-	#chance += move_accuracy - 100
-#
-	#var target_evasion: int = int(target.get_evasion())
-#
-	#chance -= target_evasion
-#
-	#var final_chance: int = clamp(
-		#chance,
-		#10,
-		#100
-	#)
-#
-	#print(
-		#"HIT CHANCE DEBUG | Attacker:",
-		#name,
-		#"| Accuracy:",
-		#get_accuracy(),
-		#"| Move Accuracy:",
-		#move_accuracy,
-		#"| Target Evasion:",
-		#target_evasion,
-		#"| Final Hit Chance:",
-		#final_chance
-	#)
-#
-	#return final_chance
-
-
 func setup_player_hp(
 	manager: RunManager
 ):
@@ -1059,8 +873,6 @@ func setup_player_hp(
 # Combat Functions
 # ==================================================
 
-#var is_protecting := false
-
 var stunned: bool = false
 
 ## 60% damage reduction
@@ -1087,23 +899,6 @@ func take_damage(
 
 	amount = damage_data.amount
 
-
-	# ==========================================
-	# Protect first
-	# ==========================================
-
-	#if not is_status_damage and is_protecting:
-#
-		#amount = int(
-			#amount * (1.0 - protect_reduction)
-		#)
-
-		#print(
-			#name,
-			#" blocked damage with protect"
-		#)
-
-
 	# ==========================================
 	# Passive damage modifiers second
 	# ==========================================
@@ -1125,7 +920,6 @@ func take_damage(
 
 	amount = damage_data.amount
 
-
 	# ==========================================
 	# Armor last
 	# ==========================================
@@ -1146,47 +940,6 @@ func take_damage(
 		0,
 		get_max_hp()
 	)
-
-	#play_hit_flash()
-
-	#print(
-		#"PROTECT MUTAGEN DEBUG | Target:",
-		#name,
-		#"| Protect:",
-		#is_protecting,
-		#"| Attacker:",
-		#attacker.name if attacker != null else "NULL",
-		#"| Move:",
-		#move.move_name if move != null else "NULL",
-		#"| Damage Type:",
-		#move.damage_type if move != null else "NULL",
-		#"| Physical:",
-		#(
-			#move.damage_type
-			#== MoveResource.DamageType.PHYSICAL
-		#) if move != null else false
-	#)
-
-	# ==================================================
-	# Protect Mutagens
-	# ==================================================
-
-	#if (
-		#not is_status_damage
-		#and
-		#attacker != null
-		#and
-		#move != null
-		#and
-		#is_protecting
-		#and
-		#move.damage_type == MoveResource.DamageType.PHYSICAL
-	#):
-#
-		#trigger_protect_mutagens(
-			#attacker,
-			#move
-		#)
 
 	print(
 		name,
@@ -1219,8 +972,6 @@ func take_damage(
 		get_max_hp()
 	)
 
-	#hp_changed.emit(hp)
-
 	if hp <= 0:
 		die()
 
@@ -1240,8 +991,6 @@ func take_status_damage(
 		0,
 		get_max_hp()
 	)
-
-	#play_hit_flash()
 
 	print(
 		name,
@@ -1266,91 +1015,8 @@ func take_status_damage(
 		get_max_hp()
 	)
 
-	#hp_changed.emit(hp)
-
 	if hp <= 0:
 		die()
-
-
-## ==================================================
-## Hit Feedback
-## ==================================================
-#
-#func play_hit_flash() -> void:
-#
-	#var sprite: Sprite2D = null
-#
-	## --------------------------------------------------
-	## Find character sprite
-	## --------------------------------------------------
-#
-	#sprite = get_node_or_null("Sprite2D")
-#
-	#if sprite == null:
-		#sprite = get_node_or_null("EnemySprite")
-#
-	#if sprite == null:
-		#return
-#
-	## --------------------------------------------------
-	## Reset existing flash
-	## --------------------------------------------------
-#
-	#sprite.modulate = Color.WHITE
-#
-	## --------------------------------------------------
-	## Create red flash
-	## --------------------------------------------------
-#
-	#var tween := create_tween()
-#
-	#tween.tween_property(
-		#sprite,
-		#"modulate",
-		#Color(1.0, 0.75, 0.75),
-		#0.04
-	#)
-#
-	#tween.tween_property(
-		#sprite,
-		#"modulate",
-		#Color.WHITE,
-		#0.10
-	#)
-#
-#
-## ==================================================
-## Death Feedback
-## ==================================================
-#
-#func play_death_effect() -> void:
-#
-	#var sprite: Sprite2D = null
-#
-	## --------------------------------------------------
-	## Find Character Sprite
-	## --------------------------------------------------
-#
-	#sprite = get_node_or_null("Sprite2D")
-#
-	#if sprite == null:
-		#sprite = get_node_or_null("EnemySprite")
-#
-	#if sprite == null:
-		#return
-#
-	## --------------------------------------------------
-	## Fade Out
-	## --------------------------------------------------
-#
-	#var tween := create_tween()
-#
-	#tween.tween_property(
-		#sprite,
-		#"modulate:a",
-		#0.0,
-		#0.25
-	#)
 
 
 func die():
@@ -1361,9 +1027,6 @@ func die():
 	trigger_passive_event(
 		"death"
 	)
-
-	# Play death visual
-	#play_death_effect()
 
 	animal_died.emit()
 
@@ -1411,82 +1074,8 @@ func heal(amount:int):
 		get_max_hp()
 	)
 
-	#hp_changed.emit(hp)
-
 	if hp <= 0:
 		die()
-
-
-#func calculate_move_damage(
-	#move: MoveResource,
-	#target: AnimalBase = null
-#) -> int:
-#
-	#var damage := 0
-#
-	#match move.damage_type:
-#
-		#MoveResource.DamageType.PHYSICAL:
-			#damage = get_attack()
-#
-		#MoveResource.DamageType.SPECIAL:
-			#damage = get_attack()
-#
-		#MoveResource.DamageType.TRUE:
-			#damage = 0
-#
-	#damage += move.power
-#
-	#damage = int(
-		#damage * move.damage_multiplier
-	#)
-#
-	## ==========================================
-	## Ability Mutagen Bonus
-	## ==========================================
-#
-	#var mutagen_bonus := get_mutagen_damage_bonus(
-		#move
-	#)
-#
-	#if mutagen_bonus != 0:
-#
-		#print(
-			#"MUTAGEN DAMAGE BONUS:",
-			#move.move_name,
-			#"| Bonus:",
-			#mutagen_bonus
-		#)
-#
-		#damage += mutagen_bonus
-#
-	## ==========================================
-	## Conditional Mutagen Bonus
-	## ==========================================
-#
-	#var conditional_bonus := (
-		#get_mutagen_conditional_damage_bonus(
-			#move,
-			#target
-		#)
-	#)
-#
-	#if conditional_bonus != 0:
-#
-		#damage += conditional_bonus
-#
-	## ==========================================
-	## Passive Effects
-	## ==========================================
-#
-	#for passive in passive_effects:
-#
-		#damage = passive.modify_damage_dealt(
-			#self,
-			#damage
-		#)
-#
-	#return int(damage)
 
 
 func calculate_damage_taken(amount: int) -> int:
@@ -1515,26 +1104,8 @@ func get_current_hp() -> int:
 
 
 # ==================================================
-# PROTECT
-# ==================================================
-
-#func activate_protect():
-#
-	#is_protecting = true
-#
-	#BattleLog.add_message(
-		#"%s is protecting itself!" % name
-	#)
-#
-#
-#func clear_protect():
-	#is_protecting = false
-
-
-# ==================================================
 # PASSIVE EFFECTS
 # ==================================================
-
 
 func trigger_passive_event(
 	event_name: String,
@@ -1599,7 +1170,6 @@ func trigger_passive_event(
 				)
 
 			"after_damage":
-
 
 				passive.on_after_damage(
 					self,
@@ -1667,7 +1237,6 @@ func trigger_passive_event(
 # ==================================================
 # Mutagen Trigger System
 # ==================================================
-
 
 func trigger_mutagen_event(
 	event_name: String,
@@ -1881,7 +1450,6 @@ func _check_single_mutagen_condition(
 		MutagenResource.MutagenCondition.NONE:
 			return true
 
-
 		MutagenResource.MutagenCondition.SELF_BELOW_HP_PERCENT:
 
 			var max_hp: int = get_max_hp()
@@ -1896,7 +1464,6 @@ func _check_single_mutagen_condition(
 			) * 100.0
 
 			return hp_percent <= condition_value
-
 
 		MutagenResource.MutagenCondition.TARGET_BELOW_HP_PERCENT:
 
@@ -1922,7 +1489,6 @@ func _check_single_mutagen_condition(
 
 			return target_hp_percent <= condition_value
 
-
 		MutagenResource.MutagenCondition.TARGET_HAS_STATUS:
 
 			if not data.has("target"):
@@ -1939,13 +1505,11 @@ func _check_single_mutagen_condition(
 				condition_status
 			)
 
-
 		MutagenResource.MutagenCondition.SELF_HAS_STATUS:
 
 			return _has_status_name(
 				condition_status
 			)
-
 
 		MutagenResource.MutagenCondition.CRITICAL_HIT:
 
@@ -1953,7 +1517,6 @@ func _check_single_mutagen_condition(
 				"is_critical",
 				false
 			)
-
 
 		MutagenResource.MutagenCondition.TARGET_MARKED:
 
@@ -1970,7 +1533,6 @@ func _check_single_mutagen_condition(
 			return target._has_status_name(
 				"Mark"
 			)
-
 
 		_:
 			return false
@@ -1994,160 +1556,53 @@ func _has_status_name(
 	return false
 
 
-#func trigger_protect_mutagens(
-	#attacker: AnimalBase,
-	#move: MoveResource
-#) -> void:
-#
-	#print("===== PROTECT MUTAGEN DEBUG =====")
-#
-	#if attacker == null:
-#
-		#print("NO ATTACKER")
-		#return
-#
-	#if move == null:
-#
-		#print("NO MOVE")
-		#return
-#
-	#print(
-		#"Target:",
-		#name
-	#)
-#
-	#print(
-		#"Protected:",
-		#is_protecting
-	#)
-#
-	#print(
-		#"Move:",
-		#move.move_name
-	#)
-#
-	#print(
-		#"Damage Type:",
-		#move.damage_type
-	#)
-#
-	#print(
-		#"Physical:",
-		#move.damage_type
-		#== MoveResource.DamageType.PHYSICAL
-	#)
-#
-	#var mutagens := get_run_mutagens()
-#
-	#print(
-		#"Mutagens found:",
-		#mutagens.size()
-	#)
-#
-	#for mutagen in mutagens:
-#
-		#if mutagen == null:
-			#continue
-#
-		#print(
-			#"Mutagen:",
-			#mutagen.mutagen_name,
-			#"| Trigger:",
-			#mutagen.triggers_on_physical_hit_while_protected,
-			#"| Effects:",
-			#mutagen.added_effects.size()
-		#)
-#
-		#if not mutagen.triggers_on_physical_hit_while_protected:
-			#continue
-#
-		## ==================================================
-		## Apply Mutagen Effects
-		## ==================================================
-#
-		#for effect in mutagen.added_effects:
-#
-			#if effect == null:
-				#continue
-#
-			#var new_effect: StatusEffect = (
-				#effect.duplicate(true)
-			#)
-#
-			#attacker.apply_status_effect(
-				#new_effect
-			#)
-#
-			#print(
-				#"Protect Mutagen:",
-				#mutagen.mutagen_name,
-				#" applied:",
-				#new_effect.effect_name,
-				#"to:",
-				#attacker.name
-			#)
-
-
 # ==================================================
 # Resource Loading
 # ==================================================
 
+#func load_animal_stats(resource):
+	#if resource == null:
+		#print("No animal resource")
+		#return
+#
+	#base_hp = resource.base_hp
+	#base_attack = resource.base_attack
+	#base_speed = resource.base_speed
 
-func load_animal_stats(resource):
-	if resource == null:
-		print("No animal resource")
-		return
 
-	base_hp = resource.base_hp
-	base_attack = resource.base_attack
-	base_speed = resource.base_speed
+#func load_build(build: AnimalBuildResource):
+	#if build == null:
+		#print("No build")
+		#return
+#
+	#name = build.animal_name
+#
+	#animal_resource = build.animal
+#
+	#if animal_resource:
+		#base_hp = animal_resource.base_hp
+		#base_attack = animal_resource.base_attack
+		#base_speed = animal_resource.base_speed
+#
+	#equipped_genes.clear()
+	#passive_effects.clear()
+#
+	#clear_status_effects()
+	#
+	#for slot in gene_slots:
+		#gene_slots[slot].clear()
+		#
+	#speed_modifier = 0
+	#attack_modifier = 0
+	#defense_modifier = 0
+	#accuracy_modifier = 0
+	#evasion_modifier = 0
+	#armor_modifier = 0
+#
+	#if run_manager:
+		#hp = run_manager.player_hp
+	#else:
+		#hp = base_hp
 
-
-func load_build(build: AnimalBuildResource):
-	if build == null:
-		print("No build")
-		return
-
-	name = build.animal_name
-
-	animal_resource = build.animal
-
-	if animal_resource:
-		base_hp = animal_resource.base_hp
-		base_attack = animal_resource.base_attack
-		base_speed = animal_resource.base_speed
-
-	equipped_genes.clear()
-	passive_effects.clear()
-	
-	#learned_moves.clear()
-	basic_moves.clear()
-	gene_moves.clear()
-	selected_moves.clear()
-
-	clear_status_effects()
-	
-	for slot in gene_slots:
-		gene_slots[slot].clear()
-		
-	speed_modifier = 0
-	attack_modifier = 0
-	defense_modifier = 0
-	accuracy_modifier = 0
-	evasion_modifier = 0
-	armor_modifier = 0
-
-	#is_protecting = false
-
-	if run_manager:
-		hp = run_manager.player_hp
-	else:
-		hp = base_hp
-
-	setup_basic_moves()
-
-	for gene in build.genes:
-		add_gene(gene)
-
-	for move in build.moves:
-		add_move(move)
+	#for gene in build.genes:
+		#add_gene(gene)
