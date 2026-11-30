@@ -16,7 +16,7 @@ var run_mutagen_manager: RunMutagenManager
 
 
 # ==================================================
-# BASE STATS/MODIFIERSa
+# BASE STATS/MODIFIERS
 # ==================================================
 
 var base_hp := 100
@@ -35,7 +35,6 @@ var attack_modifier:int = 0
 var defense_modifier:int = 0
 var accuracy_modifier:int = 0
 var evasion_modifier:int = 0
-var armor_modifier:int = 0
 var critical_modifier := 0
 
 

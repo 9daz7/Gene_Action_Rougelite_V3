@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://6c4mlp6vvtd0"]
 
-[ext_resource type="Script" uid="uid://cpu8phpasbvnk" path="res://Scenes/Test3D/DamageNumber.gd" id="1_1cq72"]
+[ext_resource type="Script" uid="uid://cpu8phpasbvnk" path="res://Scripts/Combat/DamageNumber.gd" id="1_1cq72"]
 
 [node name="DamageNumber" type="Node3D" unique_id=875775521]
 script = ExtResource("1_1cq72")

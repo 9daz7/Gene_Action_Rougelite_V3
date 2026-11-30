@@ -1,8 +1,8 @@
-extends CharacterBody3D
+extends Character3D
 
 
-signal health_changed(current_health: float, max_health: float)
-signal died
+#signal health_changed(current_health: float, max_health: float)
+#signal died
 
 
 # --------------------------------------------------
@@ -45,7 +45,7 @@ var is_slam_animating: bool = false
 # --------------------------------------------------
 
 const MELEE_HITBOX_SCENE: PackedScene = preload(
-	"res://Scenes/Test3D/MeleeHitbox.tscn"
+	"res://Scenes/Characters3D/MeleeHitbox.tscn"
 )
 
 @export var melee_lunge_distance: float = 0.5
@@ -88,10 +88,10 @@ var is_performing_slam: bool = false
 # --------------------------------------------------
 
 @export var base_health: float = 100.0
-var max_health: float = 100.0
-var current_health: float = -1.0
-var is_dead: bool = false
-var combat_disabled: bool = false
+#var max_health: float = 100.0
+#var current_health: float = -1.0
+#var is_dead: bool = false
+#var combat_disabled: bool = false
 var death_processed: bool = false
 
 var protect_timer: float = 0.0
@@ -556,17 +556,17 @@ func _perform_melee_attack() -> void:
 # Damage and Death
 # --------------------------------------------------
 
-func heal(amount: float) -> void:
-
-	if is_dead or amount <= 0.0:
-		return
-
-	var previous_health := current_health
-	current_health = minf(current_health + amount, base_health)
-
-	if current_health != previous_health:
-		health_changed.emit(current_health, base_health)
-		print("PLAYER HEALED: ", current_health, "/", base_health)
+#func heal(amount: float) -> void:
+#
+	#if is_dead or amount <= 0.0:
+		#return
+#
+	#var previous_health := current_health
+	#current_health = minf(current_health + amount, base_health)
+#
+	#if current_health != previous_health:
+		#health_changed.emit(current_health, base_health)
+		#print("PLAYER HEALED: ", current_health, "/", base_health)
 
 
 func take_damage(amount: float, attacker: Node3D = null) -> void:

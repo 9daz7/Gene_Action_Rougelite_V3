@@ -158,7 +158,11 @@ func _on_merchant_interacted() -> void:
 			_on_merchant_finished
 		)
 
-	shop_ui.open(run_manager)
+	shop_ui.open(
+		run_manager,
+		room_manager.player_character,
+		room_manager.deebo_character
+	)
 
 
 # ==================================================

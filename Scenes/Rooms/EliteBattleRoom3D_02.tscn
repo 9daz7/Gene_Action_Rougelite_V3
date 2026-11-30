@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://4aicvcj214cg"]
 
 [ext_resource type="Script" uid="uid://c66sh1alyt7b3" path="res://Scripts/Battle/EliteRoom3D.gd" id="1_mp6uc"]
-[ext_resource type="Script" uid="uid://cspmv2g4l51rq" path="res://Scenes/Test3D/Test3DEnemy.gd" id="2_b0u8h"]
+[ext_resource type="Script" uid="uid://cspmv2g4l51rq" path="res://Scripts/Characters3D/Enemy3D.gd" id="2_b0u8h"]
 [ext_resource type="Resource" uid="uid://bf7swpeel5oft" path="res://Data/Enemies/Elite/AlphaWolf.tres" id="3_mp6uc"]
 [ext_resource type="Texture2D" uid="uid://bh17sww21iml8" path="res://Assets/Sprites/wolf.png" id="4_b0u8h"]
 [ext_resource type="Script" uid="uid://caeq3yct13bj5" path="res://Scripts/ActionBattle/ActionEnemyController3D.gd" id="5_um0xf"]

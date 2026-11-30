@@ -1,15 +1,15 @@
-extends CharacterBody3D
+extends Character3D
 
-signal health_changed(current_health: float, max_health: float)
-signal died
+#signal health_changed(current_health: float, max_health: float)
+#signal died
 
 @export var enemy_data: EnemyResource
 
-var max_health: float
+#var max_health: float
 var health: float
 
 const DAMAGE_NUMBER_SCENE: PackedScene = preload(
-	"res://Scenes/Test3D/DamageNumber.tscn"
+	"res://Scenes/Characters3D/DamageNumber.tscn"
 )
 
 

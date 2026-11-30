@@ -37,6 +37,9 @@ const SHOP_ITEMS = [
 
 var run_manager: RunManager
 
+var player_character: Character3D = null
+var deebo_character: Character3D = null
+
 var selected_item: ShopItem = null
 
 
@@ -61,15 +64,19 @@ func _ready():
 # ==================================================
 
 
-func open(manager:RunManager):
+func open(
+		manager: RunManager,
+		player: Character3D,
+		deebo: Character3D
+) -> void:
 
-	run_manager = manager
+		run_manager = manager
+		player_character = player
+		deebo_character = deebo
 
-	show()
-
-	update_gold()
-
-	create_shop_items()
+		show()
+		update_gold()
+		create_shop_items()
 
 
 func close():
@@ -182,7 +189,16 @@ func apply_item(item:ShopItem):
 	match item.item_type:
 
 		ShopItem.ItemType.ITEM:
-			run_manager.heal_player(25)
+
+			if is_instance_valid(player_character):
+				player_character.heal(25)
+			else:
+				push_error("MerchantRoom_UI: Player character is missing.")
+
+			if is_instance_valid(deebo_character):
+				deebo_character.heal(25)
+			else:
+				push_error("MerchantRoom_UI: Deebo character is missing.")
 
 		ShopItem.ItemType.GENE:
 			run_manager.unlock_gene(item.gene)

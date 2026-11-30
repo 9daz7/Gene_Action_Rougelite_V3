@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://biwxcadm1jhnp" path="res://Scenes/Hub/HubPlayer3D.gd" id="1_xc7ro"]
 [ext_resource type="Texture2D" uid="uid://s5nq1sb1o64w" path="res://Assets/Sprites/Animals/Green/walk.png" id="2_8w2cq"]
-[ext_resource type="Script" uid="uid://dx4y4stkdd42x" path="res://Scenes/Test3D/Test3DCamera.gd" id="8_jj0h6"]
+[ext_resource type="Script" uid="uid://dx4y4stkdd42x" path="res://Scripts/Characters3D/Camera3D.gd" id="8_jj0h6"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_u0e30"]
 radius = 0.13330078

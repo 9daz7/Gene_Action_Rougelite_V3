@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bdm2elrvhj28r"]
 
 [ext_resource type="Script" uid="uid://c66sh1alyt7b3" path="res://Scripts/Battle/EliteRoom3D.gd" id="1_lrsqs"]
-[ext_resource type="Script" uid="uid://cspmv2g4l51rq" path="res://Scenes/Test3D/Test3DEnemy.gd" id="2_4iid4"]
+[ext_resource type="Script" uid="uid://cspmv2g4l51rq" path="res://Scripts/Characters3D/Enemy3D.gd" id="2_4iid4"]
 [ext_resource type="Resource" uid="uid://dgdnawbfe4yqm" path="res://Data/Enemies/Elite/AlphaBoar.tres" id="3_lrsqs"]
 [ext_resource type="Texture2D" uid="uid://dh8ufv1o3j0v8" path="res://Assets/Sprites/boar.png" id="4_4iid4"]
 [ext_resource type="Script" uid="uid://caeq3yct13bj5" path="res://Scripts/ActionBattle/ActionEnemyController3D.gd" id="5_qckft"]
