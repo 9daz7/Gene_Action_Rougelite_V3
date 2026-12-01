@@ -26,3 +26,19 @@ func heal(amount: float) -> void:
 
 	if current_health != previous_health:
 		health_changed.emit(current_health, max_health)
+
+
+func apply_damage(amount: float) -> float:
+
+	if is_dead or amount <= 0.0:
+		return 0.0
+
+	var previous_health := current_health
+	current_health = maxf(current_health - amount, 0.0)
+
+	var actual_damage := previous_health - current_health
+
+	if actual_damage > 0.0:
+		health_changed.emit(current_health, max_health)
+
+	return actual_damage

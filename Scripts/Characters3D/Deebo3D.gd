@@ -32,6 +32,66 @@ var protect_reduction: float = 0.6
 
 var can_attack: bool = true
 
+# --------------------------------------------------
+# Build Stats
+# --------------------------------------------------
+
+var base_build_attack: float = 8.0
+var build_attack: float = 8.0
+var build_defense: float = 0.0
+var combat_speed: float = 10.0
+
+
+func configure_build(build: AnimalBuildResource) -> void:
+
+		if build == null:
+				push_warning("DEEBO: Cannot configure with a null build.")
+				return
+
+		build.calculate_stats()
+
+		max_health = float(build.final_hp)
+		current_health = max_health
+
+		base_build_attack = float(build.animal.base_attack)
+		build_attack = float(build.final_attack)
+		build_defense = float(build.final_defense)
+		combat_speed = float(build.final_speed)
+
+		health_changed.emit(current_health, max_health)
+
+		print(
+				"DEEBO BUILD CONFIGURED | HP: ",
+				max_health,
+				" | Attack: ",
+				build_attack,
+				" | Defense: ",
+				build_defense,
+				" | Combat Speed: ",
+				combat_speed
+		)
+
+
+func get_modified_attack_damage(base_damage: float) -> float:
+
+	var attack_bonus: float = build_attack - base_build_attack
+	var final_damage: float = maxf(0.0, base_damage + attack_bonus)
+
+	print(
+		"DEEBO DAMAGE CALC | Base: ",
+		base_damage,
+		" | Build Attack: ",
+		build_attack,
+		" | Base Attack: ",
+		base_build_attack,
+		" | Bonus: ",
+		attack_bonus,
+		" | Final: ",
+		final_damage
+	)
+
+	return final_damage
+
 
 func _ready() -> void:
 
@@ -99,10 +159,12 @@ func take_damage(amount: float, attacker: Node3D = null) -> void:
 	if protect_timer > 0.0:
 		final_damage *= (1.0 - protect_reduction)
 
-	current_health = maxf(current_health - final_damage, 0.0)
-	health_changed.emit(current_health, max_health)
+	var actual_damage := apply_damage(final_damage)
 
-	print("Deebo health: ", current_health, "/", max_health)
+	print(
+		"Deebo took ", actual_damage,
+		" damage. Health: ", current_health, "/", max_health
+	)
 
 	if current_health <= 0.0:
 		_die()

@@ -579,13 +579,13 @@ func take_damage(amount: float, attacker: Node3D = null) -> void:
 	if protect_timer > 0.0 and _is_deebo_screening_attacker(attacker):
 		final_damage *= (1.0 - protect_reduction)
 
-	print("PLAYER HIT: ", final_damage, " damage. Current health: ", current_health)
+	print("PLAYER HIT: ", final_damage, " damage. Current health: ",
+	current_health)
 
-	current_health = maxf(current_health - final_damage, 0.0)
-	health_changed.emit(current_health, base_health)
+	var actual_damage := apply_damage(final_damage)
 
-	print("Player took ", final_damage, " damage. Health: ",
-		current_health, "/", base_health)
+	print("Player took ", actual_damage, " damage. Health: ",
+		current_health, "/", max_health)
 
 	if current_health <= 0.0:
 		_die()

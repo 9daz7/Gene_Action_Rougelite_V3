@@ -182,6 +182,17 @@ func create_player_party() -> void:
 		run_manager.current_animal_build
 	)
 
+	if not deebo_character.has_method("configure_build"):
+		push_error(
+ 	       "RoomManager: Deebo does not have configure_build()."
+		)
+		return
+
+	deebo_character.call(
+		"configure_build",
+		run_manager.current_animal_build
+	)
+
 	print(
 		"PARTY CREATED | Player ID: ",
 		player_character.get_instance_id(),
