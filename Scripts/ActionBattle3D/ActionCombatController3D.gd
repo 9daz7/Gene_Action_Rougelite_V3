@@ -468,7 +468,19 @@ func _perform_bite() -> void:
 
 	# Apply Bite damage if an enemy was found.
 	if is_instance_valid(closest_enemy):
-		closest_enemy.take_damage(default_move.power)
+		var damage: float = float(
+			deebo.call(
+				"get_modified_attack_damage",
+				default_move.power
+			)
+		)
+		closest_enemy.take_damage(damage)
+
+		print(
+				"DEEBO BITE: ",
+				damage,
+				" damage."
+		)
 
 	# Return Deebo to the starting position.
 	if is_instance_valid(deebo):
@@ -767,9 +779,16 @@ func _try_deebo_attack() -> void:
 		return
 
 	deebo.can_attack = false
-	closest_enemy.take_damage(deebo.attack_damage)
 
-	print("DEEBO BASIC ATTACK: ", deebo.attack_damage, " damage.")
+	var damage: float = float(
+		deebo.call(
+			"get_modified_attack_damage",
+			deebo.attack_damage
+		)
+	)
+	closest_enemy.take_damage(damage)
+
+	print("DEEBO BASIC ATTACK: ", damage, " damage.")
 
 	_reset_deebo_attack_cooldown()
 

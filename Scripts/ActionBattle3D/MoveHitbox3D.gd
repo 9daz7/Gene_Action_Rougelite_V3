@@ -102,7 +102,8 @@ func activate() -> void:
 	monitoring = true
 	monitorable = false
 
-	body_entered.connect(_on_body_entered)
+	if not body_entered.is_connected(_on_body_entered):
+		body_entered.connect(_on_body_entered)
 
 	destroy_after_duration()
 
@@ -131,7 +132,35 @@ func _on_body_entered(body: Node3D) -> void:
 
 	hit_enemies.append(body)
 
-	body.take_damage(move_resource.power)
+	var damage := move_resource.power
+
+	# Apply build attack bonuses only for characters that support them.
+	if (
+		is_instance_valid(hitbox_owner)
+		and hitbox_owner.has_method("get_modified_attack_damage")
+	):
+
+		print(
+			"MOVE HITBOX OWNER | Valid: ",
+			is_instance_valid(hitbox_owner),
+			" | Owner: ",
+			hitbox_owner.name if is_instance_valid(hitbox_owner) else "INVALID",
+			" | Has Modifier: ",
+			hitbox_owner.has_method("get_modified_attack_damage")
+				if is_instance_valid(hitbox_owner)
+				else false,
+			" | Base Move Power: ",
+			move_resource.power
+		)
+
+		damage = float(
+				hitbox_owner.call(
+						"get_modified_attack_damage",
+						move_resource.power
+				)
+		)
+
+	body.take_damage(damage)
 
 	print(
 		"MOVE HITBOX HIT: ",
@@ -139,7 +168,7 @@ func _on_body_entered(body: Node3D) -> void:
 		" | Enemy: ",
 		body.name,
 		" | Damage: ",
-		move_resource.power
+		damage
 	)
 
 
