@@ -40,6 +40,8 @@ var base_build_attack: float = 8.0
 var build_attack: float = 8.0
 var build_defense: float = 0.0
 var combat_speed: float = 10.0
+var mutagen_attack_bonus: float = 0.0
+var mutagen_manager: RunMutagenManager = null
 
 
 func configure_build(build: AnimalBuildResource) -> void:
@@ -72,10 +74,64 @@ func configure_build(build: AnimalBuildResource) -> void:
 		)
 
 
+func configure_mutagens(mutagen_manager: RunMutagenManager) -> void:
+
+	mutagen_attack_bonus = 0.0
+
+	if mutagen_manager == null:
+		push_warning("DEEBO: Cannot configure mutagens — manager is null.")
+		return
+
+	for mutagen in mutagen_manager.get_equipped_mutagens():
+		if mutagen == null:
+			continue
+
+		mutagen_attack_bonus += float(mutagen.attack_bonus)
+
+	print(
+		"DEEBO MUTAGENS CONFIGURED | Attack Bonus: ",
+		mutagen_attack_bonus
+	)
+
+
+func configure_mutagen_manager(manager: RunMutagenManager) -> void:
+
+		# Disconnect from any previous manager.
+		if mutagen_manager != null:
+				var callback := Callable(self, "_on_mutagens_changed")
+
+				if mutagen_manager.mutagens_changed.is_connected(callback):
+						mutagen_manager.mutagens_changed.disconnect(callback)
+
+		mutagen_manager = manager
+
+		if mutagen_manager == null:
+				mutagen_attack_bonus = 0.0
+				push_warning("DEEBO: Mutagen manager is null.")
+				return
+
+		# Listen for rewards, replacements, and lab loadout changes.
+		var callback := Callable(self, "_on_mutagens_changed")
+
+		if not mutagen_manager.mutagens_changed.is_connected(callback):
+				mutagen_manager.mutagens_changed.connect(callback)
+
+		# Apply the current equipped mutagens immediately.
+		configure_mutagens(mutagen_manager)
+
+
+func _on_mutagens_changed() -> void:
+
+		configure_mutagens(mutagen_manager)
+
+
 func get_modified_attack_damage(base_damage: float) -> float:
 
 	var attack_bonus: float = build_attack - base_build_attack
-	var final_damage: float = maxf(0.0, base_damage + attack_bonus)
+	var final_damage: float = maxf(
+		0.0,
+		base_damage + attack_bonus + mutagen_attack_bonus
+	)
 
 	print(
 		"DEEBO DAMAGE CALC | Base: ",

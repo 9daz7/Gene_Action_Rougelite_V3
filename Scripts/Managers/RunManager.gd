@@ -278,27 +278,6 @@ func load_room_pools() -> void:
 		"res://Data/Rooms/BattleRoom3D_03.tres"
 	)
 
-	#2D
-	#_add_room_to_pool(
-		#"res://Data/Rooms/NormalBattle_00.tres"
-	#)
-#
-	#_add_room_to_pool(
-		#"res://Data/Rooms/NormalBattle_01.tres"
-	#)
-#
-	#_add_room_to_pool(
-		#"res://Data/Rooms/NormalBattle_02.tres"
-	#)
-#
-	#_add_room_to_pool(
-		#"res://Data/Rooms/NormalBattle_03.tres"
-	#)
-#
-	#_add_room_to_pool(
-		#"res://Data/Rooms/NormalBattle_04.tres"
-	#)
-
 	# ==================================================
 	# Elite Rooms
 	# ==================================================

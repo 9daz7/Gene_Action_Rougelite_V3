@@ -193,6 +193,16 @@ func create_player_party() -> void:
 		run_manager.current_animal_build
 	)
 
+	if deebo_character.has_method("configure_mutagen_manager"):
+		deebo_character.call(
+			"configure_mutagen_manager",
+			run_mutagen_manager
+		)
+	else:
+		push_error(
+			"RoomManager: Deebo does not have configure_mutagen_manager()."
+		)
+
 	print(
 		"PARTY CREATED | Player ID: ",
 		player_character.get_instance_id(),
