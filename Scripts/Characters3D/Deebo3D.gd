@@ -41,6 +41,7 @@ var build_attack: float = 8.0
 var build_defense: float = 0.0
 var combat_speed: float = 10.0
 var mutagen_attack_bonus: float = 0.0
+var mutagen_defense_bonus: float = 0.0
 var mutagen_manager: RunMutagenManager = null
 
 
@@ -77,6 +78,7 @@ func configure_build(build: AnimalBuildResource) -> void:
 func configure_mutagens(mutagen_manager: RunMutagenManager) -> void:
 
 	mutagen_attack_bonus = 0.0
+	mutagen_defense_bonus = 0.0
 
 	if mutagen_manager == null:
 		push_warning("DEEBO: Cannot configure mutagens — manager is null.")
@@ -87,10 +89,13 @@ func configure_mutagens(mutagen_manager: RunMutagenManager) -> void:
 			continue
 
 		mutagen_attack_bonus += float(mutagen.attack_bonus)
+		mutagen_defense_bonus += float(mutagen.defense_bonus)
 
 	print(
 		"DEEBO MUTAGENS CONFIGURED | Attack Bonus: ",
-		mutagen_attack_bonus
+		mutagen_attack_bonus,
+		" | Defense Bonus: ",
+		mutagen_defense_bonus
 	)
 
 
@@ -210,7 +215,15 @@ func take_damage(amount: float, attacker: Node3D = null) -> void:
 	if combat_disabled or is_dead or amount <= 0.0:
 		return
 
-	var final_damage := amount
+	#var final_damage := maxf(
+		#0.0,
+		#amount - build_defense - mutagen_defense_bonus
+	#)
+
+	var final_damage := maxf(
+		0.0,
+		amount - mutagen_defense_bonus
+	)
 
 	if protect_timer > 0.0:
 		final_damage *= (1.0 - protect_reduction)
