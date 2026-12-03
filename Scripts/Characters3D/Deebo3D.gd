@@ -39,10 +39,14 @@ var can_attack: bool = true
 var base_build_attack: float = 8.0
 var build_attack: float = 8.0
 var build_defense: float = 0.0
+var base_build_hp: float = 100.0
+var mutagen_hp_bonus: float = 0.0
 var combat_speed: float = 10.0
 var mutagen_attack_bonus: float = 0.0
 var mutagen_defense_bonus: float = 0.0
 var mutagen_manager: RunMutagenManager = null
+
+const DEFENSE_SCALING: float = 100.0
 
 
 func configure_build(build: AnimalBuildResource) -> void:
@@ -53,7 +57,9 @@ func configure_build(build: AnimalBuildResource) -> void:
 
 		build.calculate_stats()
 
-		max_health = float(build.final_hp)
+		base_build_hp = float(build.final_hp)
+
+		max_health = base_build_hp + mutagen_hp_bonus
 		current_health = max_health
 
 		base_build_attack = float(build.animal.base_attack)
@@ -79,6 +85,7 @@ func configure_mutagens(mutagen_manager: RunMutagenManager) -> void:
 
 	mutagen_attack_bonus = 0.0
 	mutagen_defense_bonus = 0.0
+	mutagen_hp_bonus = 0.0
 
 	if mutagen_manager == null:
 		push_warning("DEEBO: Cannot configure mutagens — manager is null.")
@@ -90,13 +97,46 @@ func configure_mutagens(mutagen_manager: RunMutagenManager) -> void:
 
 		mutagen_attack_bonus += float(mutagen.attack_bonus)
 		mutagen_defense_bonus += float(mutagen.defense_bonus)
+		mutagen_hp_bonus += float(mutagen.hp_bonus)
+
+	_refresh_max_health_from_mutagens()
 
 	print(
 		"DEEBO MUTAGENS CONFIGURED | Attack Bonus: ",
 		mutagen_attack_bonus,
 		" | Defense Bonus: ",
-		mutagen_defense_bonus
+		mutagen_defense_bonus,
+		" | HP Bonus: ",
+		mutagen_hp_bonus
 	)
+
+
+func _refresh_max_health_from_mutagens() -> void:
+
+		# Preserve the amount of health currently missing.
+		var missing_health := 0.0
+
+		if current_health >= 0.0:
+				missing_health = maxf(0.0, max_health - current_health)
+
+		max_health = base_build_hp + mutagen_hp_bonus
+
+		if current_health < 0.0:
+				current_health = max_health
+		else:
+				current_health = maxf(
+						0.0,
+						max_health - missing_health
+				)
+
+		health_changed.emit(current_health, max_health)
+
+		print(
+				"DEEBO HP UPDATED | Base: ", base_build_hp,
+				" | Mutagen Bonus: ", mutagen_hp_bonus,
+				" | Maximum HP: ", max_health,
+				" | Current HP: ", current_health
+		)
 
 
 func configure_mutagen_manager(manager: RunMutagenManager) -> void:
@@ -111,9 +151,12 @@ func configure_mutagen_manager(manager: RunMutagenManager) -> void:
 		mutagen_manager = manager
 
 		if mutagen_manager == null:
-				mutagen_attack_bonus = 0.0
-				push_warning("DEEBO: Mutagen manager is null.")
-				return
+			mutagen_attack_bonus = 0.0
+			mutagen_defense_bonus = 0.0
+			mutagen_hp_bonus = 0.0
+			_refresh_max_health_from_mutagens()
+			push_warning("DEEBO: Mutagen manager is null.")
+			return
 
 		# Listen for rewards, replacements, and lab loadout changes.
 		var callback := Callable(self, "_on_mutagens_changed")
@@ -215,28 +258,76 @@ func take_damage(amount: float, attacker: Node3D = null) -> void:
 	if combat_disabled or is_dead or amount <= 0.0:
 		return
 
-	#var final_damage := maxf(
-		#0.0,
-		#amount - build_defense - mutagen_defense_bonus
-	#)
-
-	var final_damage := maxf(
+	# Combine permanent build defense and equipped mutagen defense.
+	var total_defense := maxf(
 		0.0,
-		amount - mutagen_defense_bonus
+		build_defense + mutagen_defense_bonus
 	)
 
-	if protect_timer > 0.0:
+	# Convert defense into percentage-based damage mitigation.
+	var defense_multiplier := DEFENSE_SCALING / (
+		DEFENSE_SCALING + total_defense
+	)
+
+	var final_damage := amount * defense_multiplier
+
+	# Check whether Deebo was protecting when hit.
+	var was_protecting := protect_timer > 0.0
+
+	# Protect remains a separate multiplicative reduction.
+	if was_protecting:
 		final_damage *= (1.0 - protect_reduction)
 
 	var actual_damage := apply_damage(final_damage)
 
+	# Trigger equipped defensive mutagen effects.
+	if was_protecting and actual_damage > 0.0:
+		_trigger_protect_mutagen_effects(attacker)
+
 	print(
-		"Deebo took ", actual_damage,
-		" damage. Health: ", current_health, "/", max_health
+		"DEEBO DAMAGE TAKEN | Incoming: ", amount,
+		" | Defense: ", total_defense,
+		" | Defense Reduction: ",
+		(1.0 - defense_multiplier) * 100.0, "%",
+		" | Final Damage: ", actual_damage,
+		" | Health: ", current_health, "/", max_health
 	)
 
 	if current_health <= 0.0:
 		_die()
+
+
+func _trigger_protect_mutagen_effects(attacker: Node3D) -> void:
+
+	if not is_instance_valid(attacker):
+		return
+
+	if mutagen_manager == null:
+		return
+
+	if not attacker.has_method("apply_bleed"):
+		return
+
+	for mutagen in mutagen_manager.get_equipped_mutagens():
+
+		if mutagen == null:
+			continue
+
+		if not mutagen.triggers_on_physical_hit_while_protected:
+			continue
+
+		for effect in mutagen.added_effects:
+
+			if effect == null:
+				continue
+
+			if effect.type != StatusEffect.Type.BLEED:
+				continue
+
+			attacker.apply_bleed(
+				effect.power,
+				effect.duration
+			)
 
 
 func _die() -> void:

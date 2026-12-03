@@ -38,11 +38,11 @@ func load_mutagens() -> void:
 	# ==================================================
 	# Carapace
 	# ==================================================
-
-	_add_mutagen(
-		"res://Data/Mutagens/Carapace/SpikedShellI.tres"
-	)
-
+# add back
+	#_add_mutagen(
+		#"res://Data/Mutagens/Carapace/SpikedShellI.tres"
+	#)
+#
 	#_add_mutagen(
 		#"res://Data/Mutagens/Carapace/CarapaceI.tres"
 	#)
@@ -66,30 +66,30 @@ func load_mutagens() -> void:
 	# ==================================================
 	# Inferno
 	# ==================================================
-
-	_add_mutagen(
-		"res://Data/Mutagens/Inferno/100,000DegreeBazookaI.tres"
-	)
-
-	_add_mutagen(
-		"res://Data/Mutagens/Inferno/100,000DegreeBazookaII.tres"
-	)
-
-	_add_mutagen(
-		"res://Data/Mutagens/Inferno/100,000DegreeBazookaIII.tres"
-	)
-
-	_add_mutagen(
-		"res://Data/Mutagens/Inferno/BurningFangsI.tres"
-	)
-
-	_add_mutagen(
-		"res://Data/Mutagens/Inferno/BurningFangsII.tres"
-	)
-
-	_add_mutagen(
-		"res://Data/Mutagens/Inferno/BurningFangsIII.tres"
-	)
+# add back 
+	#_add_mutagen(
+		#"res://Data/Mutagens/Inferno/100,000DegreeBazookaI.tres"
+	#)
+#
+	#_add_mutagen(
+		#"res://Data/Mutagens/Inferno/100,000DegreeBazookaII.tres"
+	#)
+#
+	#_add_mutagen(
+		#"res://Data/Mutagens/Inferno/100,000DegreeBazookaIII.tres"
+	#)
+#
+	#_add_mutagen(
+		#"res://Data/Mutagens/Inferno/BurningFangsI.tres"
+	#)
+#
+	#_add_mutagen(
+		#"res://Data/Mutagens/Inferno/BurningFangsII.tres"
+	#)
+#
+	#_add_mutagen(
+		#"res://Data/Mutagens/Inferno/BurningFangsIII.tres"
+	#)
 
 	# ==================================================
 	# Instinct
@@ -98,18 +98,18 @@ func load_mutagens() -> void:
 	#_add_mutagen(
 		#"res://Data/Mutagens/Instinct/InstinctI.tres"
 	#)
-
-	_add_mutagen(
-		"res://Data/Mutagens/Instinct/EvasionI.tres"
-	)
-
-	_add_mutagen(
-		"res://Data/Mutagens/Instinct/EvasionII.tres"
-	)
-
-	_add_mutagen(
-		"res://Data/Mutagens/Instinct/EvasionIII.tres"
-	)
+# add back
+	#_add_mutagen(
+		#"res://Data/Mutagens/Instinct/EvasionI.tres"
+	#)
+#
+	#_add_mutagen(
+		#"res://Data/Mutagens/Instinct/EvasionII.tres"
+	#)
+#
+	#_add_mutagen(
+		#"res://Data/Mutagens/Instinct/EvasionIII.tres"
+	#)
 
 	# ==================================================
 	# Predator
@@ -122,102 +122,102 @@ func load_mutagens() -> void:
 	#_add_mutagen(
 		#"res://Data/Mutagens/Predator/AccuracyI.tres"
 	#)
-
-	_add_mutagen(
-		"res://Data/Mutagens/Predator/EnhancedVisionI.tres"
-	)
-
-	_add_mutagen(
-		"res://Data/Mutagens/Predator/EnhancedVisionII.tres"
-	)
-
-	_add_mutagen(
-		"res://Data/Mutagens/Predator/EnhancedVisionIII.tres"
-	)
-
-	_add_mutagen(
-		"res://Data/Mutagens/Predator/PredatorsMarkI.tres"
-	)
-
-	_add_mutagen(
-		"res://Data/Mutagens/Predator/SogekinguI.tres"
-	)
-
-	_add_mutagen(
-		"res://Data/Mutagens/Predator/SogekinguII.tres"
-	)
-
-	_add_mutagen(
-		"res://Data/Mutagens/Predator/SogekinguIII.tres"
-	)
+# add back
+	#_add_mutagen(
+		#"res://Data/Mutagens/Predator/EnhancedVisionI.tres"
+	#)
+#
+	#_add_mutagen(
+		#"res://Data/Mutagens/Predator/EnhancedVisionII.tres"
+	#)
+#
+	#_add_mutagen(
+		#"res://Data/Mutagens/Predator/EnhancedVisionIII.tres"
+	#)
+#
+	#_add_mutagen(
+		#"res://Data/Mutagens/Predator/PredatorsMarkI.tres"
+	#)
+#
+	#_add_mutagen(
+		#"res://Data/Mutagens/Predator/SogekinguI.tres"
+	#)
+#
+	#_add_mutagen(
+		#"res://Data/Mutagens/Predator/SogekinguII.tres"
+	#)
+#
+	#_add_mutagen(
+		#"res://Data/Mutagens/Predator/SogekinguIII.tres"
+	#)
 
 	# ==================================================
 	# Storm
 	# ==================================================
-
-	_add_mutagen(
-		"res://Data/Mutagens/Storm/ElectricGuardI.tres"
-	)
-
-	_add_mutagen(
-		"res://Data/Mutagens/Storm/ElectricGuardII.tres"
-	)
-
-	_add_mutagen(
-		"res://Data/Mutagens/Storm/ElectricGuardIII.tres"
-	)
-
-	_add_mutagen(
-		"res://Data/Mutagens/Storm/GodSpeedI.tres"
-	)
-
-	_add_mutagen(
-		"res://Data/Mutagens/Storm/ThunderBiteI.tres"
-	)
-
-	_add_mutagen(
-		"res://Data/Mutagens/Storm/ThunderBiteII.tres"
-	)
-
-	_add_mutagen(
-		"res://Data/Mutagens/Storm/ThunderBiteIII.tres"
-	)
-
-	_add_mutagen(
-		"res://Data/Mutagens/Storm/ThunderThighsI.tres"
-	)
-
-	_add_mutagen(
-		"res://Data/Mutagens/Storm/ThunderThighsII.tres"
-	)
-
-	_add_mutagen(
-		"res://Data/Mutagens/Storm/ThunderThighsIII.tres"
-	)
+# add back
+	#_add_mutagen(
+		#"res://Data/Mutagens/Storm/ElectricGuardI.tres"
+	#)
+#
+	#_add_mutagen(
+		#"res://Data/Mutagens/Storm/ElectricGuardII.tres"
+	#)
+#
+	#_add_mutagen(
+		#"res://Data/Mutagens/Storm/ElectricGuardIII.tres"
+	#)
+#
+	#_add_mutagen(
+		#"res://Data/Mutagens/Storm/GodSpeedI.tres"
+	#)
+#
+	#_add_mutagen(
+		#"res://Data/Mutagens/Storm/ThunderBiteI.tres"
+	#)
+#
+	#_add_mutagen(
+		#"res://Data/Mutagens/Storm/ThunderBiteII.tres"
+	#)
+#
+	#_add_mutagen(
+		#"res://Data/Mutagens/Storm/ThunderBiteIII.tres"
+	#)
+#
+	#_add_mutagen(
+		#"res://Data/Mutagens/Storm/ThunderThighsI.tres"
+	#)
+#
+	#_add_mutagen(
+		#"res://Data/Mutagens/Storm/ThunderThighsII.tres"
+	#)
+#
+	#_add_mutagen(
+		#"res://Data/Mutagens/Storm/ThunderThighsIII.tres"
+	#)
 
 	# ==================================================
 	# Vitality
 	# ==================================================
-
+# add back
 	#_add_mutagen(
 		#"res://Data/Mutagens/Vitality/VitalityI.tres"
 	#)
 
-	_add_mutagen(
-		"res://Data/Mutagens/Vitality/GoldenExperience.tres"
-	)
+	#_add_mutagen(
+		#"res://Data/Mutagens/Vitality/GoldenExperience.tres"
+	#)
 
-	_add_mutagen(
-		"res://Data/Mutagens/Vitality/HealingBoostI.tres"
-	)
-
-	_add_mutagen(
-		"res://Data/Mutagens/Vitality/HealingBoostII.tres"
-	)
-
-	_add_mutagen(
-		"res://Data/Mutagens/Vitality/HealingBoostIII.tres"
-	)
+	#_add_mutagen(
+		#"res://Data/Mutagens/Vitality/HealingBoostI.tres"
+	#)
+#
+	#_add_mutagen(
+		#"res://Data/Mutagens/Vitality/HealingBoostII.tres"
+	#)
+#
+	#_add_mutagen(
+		#"res://Data/Mutagens/Vitality/HealingBoostIII.tres"
+	#)
 
 	print(
 		"Total Mutagens:",

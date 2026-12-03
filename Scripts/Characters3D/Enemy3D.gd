@@ -6,6 +6,10 @@ const DAMAGE_NUMBER_SCENE: PackedScene = preload(
 	"res://Scenes/Characters3D/DamageNumber.tscn"
 )
 
+var bleed_damage_per_tick: float = 0.0
+var bleed_ticks_remaining: int = 0
+var bleed_tick_timer: float = 0.0
+
 
 func _ready() -> void:
 
@@ -15,6 +19,44 @@ func _ready() -> void:
 
 	max_health = enemy_data.base_hp
 	current_health = max_health
+
+
+func apply_bleed(power: int, duration: int) -> void:
+
+	if is_dead or duration <= 0 or power <= 0:
+		return
+
+	bleed_damage_per_tick = float(power)
+	bleed_ticks_remaining = duration
+	bleed_tick_timer = 1.0
+
+	print(
+		"BLEED APPLIED | Enemy: ", enemy_data.enemy_name,
+		" | Damage per tick: ", power,
+		" | Ticks: ", duration
+	)
+
+
+func _process(delta: float) -> void:
+
+	if is_dead or bleed_ticks_remaining <= 0:
+		return
+
+	bleed_tick_timer -= delta
+
+	if bleed_tick_timer > 0.0:
+		return
+
+	bleed_tick_timer = 1.0
+	bleed_ticks_remaining -= 1
+
+	print(
+		"BLEED TICK | Enemy: ", enemy_data.enemy_name,
+		" | Damage: ", bleed_damage_per_tick,
+		" | Ticks remaining: ", bleed_ticks_remaining
+	)
+
+	take_damage(bleed_damage_per_tick)
 
 
 func take_damage(amount: float) -> void:
