@@ -44,7 +44,9 @@ var mutagen_hp_bonus: float = 0.0
 var combat_speed: float = 10.0
 var mutagen_attack_bonus: float = 0.0
 var mutagen_defense_bonus: float = 0.0
+var mutagen_speed_bonus: float = 0.0
 var mutagen_manager: RunMutagenManager = null
+var mutagen_cooldown_reduction: float = 0.0
 
 const DEFENSE_SCALING: float = 100.0
 
@@ -86,6 +88,8 @@ func configure_mutagens(mutagen_manager: RunMutagenManager) -> void:
 	mutagen_attack_bonus = 0.0
 	mutagen_defense_bonus = 0.0
 	mutagen_hp_bonus = 0.0
+	mutagen_speed_bonus = 0.0
+	mutagen_cooldown_reduction = 0.0
 
 	if mutagen_manager == null:
 		push_warning("DEEBO: Cannot configure mutagens — manager is null.")
@@ -98,6 +102,8 @@ func configure_mutagens(mutagen_manager: RunMutagenManager) -> void:
 		mutagen_attack_bonus += float(mutagen.attack_bonus)
 		mutagen_defense_bonus += float(mutagen.defense_bonus)
 		mutagen_hp_bonus += float(mutagen.hp_bonus)
+		mutagen_speed_bonus += float(mutagen.speed_bonus)
+		mutagen_cooldown_reduction += float(mutagen.cooldown_reduction)
 
 	_refresh_max_health_from_mutagens()
 
@@ -107,8 +113,26 @@ func configure_mutagens(mutagen_manager: RunMutagenManager) -> void:
 		" | Defense Bonus: ",
 		mutagen_defense_bonus,
 		" | HP Bonus: ",
-		mutagen_hp_bonus
+		mutagen_hp_bonus,
+		" | Speed Bonus: ",
+		mutagen_speed_bonus,
+		" | Cooldown Reduction: ",
+		mutagen_cooldown_reduction * 100.0,
+		"%"
 	)
+
+
+#func get_speed_adjusted_cooldown(base_duration: float) -> float:
+#
+	#var effective_speed := combat_speed + mutagen_speed_bonus
+#
+	#var cooldown_reduction := clampf(
+		#effective_speed * 0.01,
+		#0.0,
+		#0.30
+	#)
+#
+	#return base_duration * (1.0 - cooldown_reduction)
 
 
 func _refresh_max_health_from_mutagens() -> void:
@@ -154,6 +178,8 @@ func configure_mutagen_manager(manager: RunMutagenManager) -> void:
 			mutagen_attack_bonus = 0.0
 			mutagen_defense_bonus = 0.0
 			mutagen_hp_bonus = 0.0
+			mutagen_speed_bonus = 0.0
+			mutagen_cooldown_reduction = 0.0
 			_refresh_max_health_from_mutagens()
 			push_warning("DEEBO: Mutagen manager is null.")
 			return

@@ -101,7 +101,30 @@ func is_move_on_cooldown(move_name: StringName) -> bool:
 
 
 func start_move_cooldown(move_name: StringName, duration: float) -> void:
-	move_cooldowns[move_name] = maxf(duration, 0.0)
+
+	var reduction: float = 0.0
+
+	if is_instance_valid(deebo):
+		reduction = clampf(
+			deebo.mutagen_cooldown_reduction,
+			0.0,
+			0.30
+		)
+
+	var adjusted_duration := duration * (1.0 - reduction)
+
+	move_cooldowns[move_name] = maxf(adjusted_duration, 0.0)
+
+	print(
+		"MOVE COOLDOWN | ",
+		move_name,
+		" | Base: ",
+		duration,
+		" | Reduction: ",
+		reduction * 100.0,
+		"% | Final: ",
+		adjusted_duration
+	)
 
 
 # ==================================================

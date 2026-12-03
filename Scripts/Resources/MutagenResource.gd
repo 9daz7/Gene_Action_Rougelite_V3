@@ -209,6 +209,7 @@ enum MutagenTag {
 @export var attack_bonus: int = 0
 @export var defense_bonus: int = 0
 @export var speed_bonus: int = 0
+@export var cooldown_reduction: float = 0.0
 @export var hp_bonus: int = 0
 @export var accuracy_bonus: int = 0
 @export var evasion_bonus: int = 0
