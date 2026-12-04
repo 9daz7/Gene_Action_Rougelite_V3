@@ -11,8 +11,7 @@ enum MutagenType {
 	ABILITY = 1,
 	TRIGGER = 2,
 	CONDITIONAL = 3,
-	TRANSFORMATION = 4,
-	DUO = 5
+	TRANSFORMATION = 4
 }
 
 @export var mutagen_type: MutagenType = MutagenType.STAT
@@ -95,36 +94,6 @@ enum MutagenTier {
 
 @export var mutagen_id: String = ""
 @export var required_mutagen_id: String = ""
-
-
-# ==================================================
-# DUO Requirements
-# ==================================================
-
-@export var has_duo_effect: bool = false
-
-# Require a specific Mutagen family.
-@export var duo_required_families: Array[MutagenFamily] = []
-
-# Require a specific Mutagen type.
-
-@export var duo_required_types: Array[MutagenType] = []
-
-# exact Mutagen requirement.
-@export var duo_required_mutagen_id: String = ""
-
-
-# ==================================================
-# Duo Effects
-# ==================================================
-
-@export var duo_attack_bonus: int = 0
-@export var duo_defense_bonus: int = 0
-@export var duo_speed_bonus: int = 0
-@export var duo_hp_bonus: int = 0
-@export var duo_accuracy_bonus: int = 0
-@export var duo_evasion_bonus: int = 0
-@export var duo_crit_bonus: int = 0
 
 
 # ==================================================

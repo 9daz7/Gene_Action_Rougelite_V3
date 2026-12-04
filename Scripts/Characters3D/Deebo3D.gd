@@ -50,13 +50,6 @@ var mutagen_cooldown_reduction: float = 0.0
 var mutagen_crit_bonus: float = 0.0
 var mutagen_evasion_bonus: float = 0.0
 
-var duo_attack_bonus: float = 0.0
-var duo_defense_bonus: float = 0.0
-var duo_hp_bonus: float = 0.0
-var duo_speed_bonus: float = 0.0
-var duo_crit_bonus: float = 0.0
-var duo_evasion_bonus: float = 0.0
-
 const DEFENSE_SCALING: float = 100.0
 
 
@@ -102,13 +95,6 @@ func configure_mutagens(mutagen_manager: RunMutagenManager) -> void:
 	mutagen_crit_bonus = 0.0
 	mutagen_evasion_bonus = 0.0
 
-	duo_attack_bonus = 0.0
-	duo_defense_bonus = 0.0
-	duo_hp_bonus = 0.0
-	duo_speed_bonus = 0.0
-	duo_crit_bonus = 0.0
-	duo_evasion_bonus = 0.0
-
 	if mutagen_manager == null:
 		push_warning("DEEBO: Cannot configure mutagens — manager is null.")
 		return
@@ -124,23 +110,6 @@ func configure_mutagens(mutagen_manager: RunMutagenManager) -> void:
 		mutagen_cooldown_reduction += float(mutagen.cooldown_reduction)
 		mutagen_crit_bonus += float(mutagen.crit_bonus)
 		mutagen_evasion_bonus += float(mutagen.evasion_bonus)
-
-		# Apply duo bonuses only when requirements are met.
-		if mutagen_manager.has_duo_partner(mutagen):
-
-			duo_attack_bonus += float(mutagen.duo_attack_bonus)
-			duo_defense_bonus += float(mutagen.duo_defense_bonus)
-			duo_hp_bonus += float(mutagen.duo_hp_bonus)
-			duo_speed_bonus += float(mutagen.duo_speed_bonus)
-			duo_crit_bonus += float(mutagen.duo_crit_bonus)
-			duo_evasion_bonus += float(mutagen.duo_evasion_bonus)
-
-		mutagen_attack_bonus += duo_attack_bonus
-		mutagen_defense_bonus += duo_defense_bonus
-		mutagen_hp_bonus += duo_hp_bonus
-		mutagen_speed_bonus += duo_speed_bonus
-		mutagen_crit_bonus += duo_crit_bonus
-		mutagen_evasion_bonus += duo_evasion_bonus
 
 	_refresh_max_health_from_mutagens()
 
