@@ -95,14 +95,14 @@ func load_mutagens() -> void:
 	# Instinct
 	# ==================================================
 
-	#_add_mutagen(
-		#"res://Data/Mutagens/Instinct/InstinctI.tres"
-	#)
+	_add_mutagen(
+		"res://Data/Mutagens/Instinct/InstinctI.tres"
+	)
 # add back
-	#_add_mutagen(
-		#"res://Data/Mutagens/Instinct/EvasionI.tres"
-	#)
-#
+	_add_mutagen(
+		"res://Data/Mutagens/Instinct/EvasionI.tres"
+	)
+
 	#_add_mutagen(
 		#"res://Data/Mutagens/Instinct/EvasionII.tres"
 	#)
@@ -118,7 +118,7 @@ func load_mutagens() -> void:
 	#_add_mutagen(
 		#"res://Data/Mutagens/Predator/CritI.tres"
 	#)
-
+#
 	#_add_mutagen(
 		#"res://Data/Mutagens/Predator/AccuracyI.tres"
 	#)
@@ -134,11 +134,11 @@ func load_mutagens() -> void:
 	#_add_mutagen(
 		#"res://Data/Mutagens/Predator/EnhancedVisionIII.tres"
 	#)
-#
+
 	#_add_mutagen(
 		#"res://Data/Mutagens/Predator/PredatorsMarkI.tres"
 	#)
-#
+
 	#_add_mutagen(
 		#"res://Data/Mutagens/Predator/SogekinguI.tres"
 	#)
@@ -182,18 +182,18 @@ func load_mutagens() -> void:
 	#_add_mutagen(
 		#"res://Data/Mutagens/Storm/ThunderBiteIII.tres"
 	#)
-
-	_add_mutagen(
-		"res://Data/Mutagens/Storm/ThunderThighsI.tres"
-	)
-
-	_add_mutagen(
-		"res://Data/Mutagens/Storm/ThunderThighsII.tres"
-	)
-
-	_add_mutagen(
-		"res://Data/Mutagens/Storm/ThunderThighsIII.tres"
-	)
+#
+	#_add_mutagen(
+		#"res://Data/Mutagens/Storm/ThunderThighsI.tres"
+	#)
+#
+	#_add_mutagen(
+		#"res://Data/Mutagens/Storm/ThunderThighsII.tres"
+	#)
+#
+	#_add_mutagen(
+		#"res://Data/Mutagens/Storm/ThunderThighsIII.tres"
+	#)
 
 	# ==================================================
 	# Vitality

@@ -47,6 +47,15 @@ var mutagen_defense_bonus: float = 0.0
 var mutagen_speed_bonus: float = 0.0
 var mutagen_manager: RunMutagenManager = null
 var mutagen_cooldown_reduction: float = 0.0
+var mutagen_crit_bonus: float = 0.0
+var mutagen_evasion_bonus: float = 0.0
+
+var duo_attack_bonus: float = 0.0
+var duo_defense_bonus: float = 0.0
+var duo_hp_bonus: float = 0.0
+var duo_speed_bonus: float = 0.0
+var duo_crit_bonus: float = 0.0
+var duo_evasion_bonus: float = 0.0
 
 const DEFENSE_SCALING: float = 100.0
 
@@ -90,6 +99,15 @@ func configure_mutagens(mutagen_manager: RunMutagenManager) -> void:
 	mutagen_hp_bonus = 0.0
 	mutagen_speed_bonus = 0.0
 	mutagen_cooldown_reduction = 0.0
+	mutagen_crit_bonus = 0.0
+	mutagen_evasion_bonus = 0.0
+
+	duo_attack_bonus = 0.0
+	duo_defense_bonus = 0.0
+	duo_hp_bonus = 0.0
+	duo_speed_bonus = 0.0
+	duo_crit_bonus = 0.0
+	duo_evasion_bonus = 0.0
 
 	if mutagen_manager == null:
 		push_warning("DEEBO: Cannot configure mutagens — manager is null.")
@@ -104,6 +122,25 @@ func configure_mutagens(mutagen_manager: RunMutagenManager) -> void:
 		mutagen_hp_bonus += float(mutagen.hp_bonus)
 		mutagen_speed_bonus += float(mutagen.speed_bonus)
 		mutagen_cooldown_reduction += float(mutagen.cooldown_reduction)
+		mutagen_crit_bonus += float(mutagen.crit_bonus)
+		mutagen_evasion_bonus += float(mutagen.evasion_bonus)
+
+		# Apply duo bonuses only when requirements are met.
+		if mutagen_manager.has_duo_partner(mutagen):
+
+			duo_attack_bonus += float(mutagen.duo_attack_bonus)
+			duo_defense_bonus += float(mutagen.duo_defense_bonus)
+			duo_hp_bonus += float(mutagen.duo_hp_bonus)
+			duo_speed_bonus += float(mutagen.duo_speed_bonus)
+			duo_crit_bonus += float(mutagen.duo_crit_bonus)
+			duo_evasion_bonus += float(mutagen.duo_evasion_bonus)
+
+		mutagen_attack_bonus += duo_attack_bonus
+		mutagen_defense_bonus += duo_defense_bonus
+		mutagen_hp_bonus += duo_hp_bonus
+		mutagen_speed_bonus += duo_speed_bonus
+		mutagen_crit_bonus += duo_crit_bonus
+		mutagen_evasion_bonus += duo_evasion_bonus
 
 	_refresh_max_health_from_mutagens()
 
@@ -118,6 +155,12 @@ func configure_mutagens(mutagen_manager: RunMutagenManager) -> void:
 		mutagen_speed_bonus,
 		" | Cooldown Reduction: ",
 		mutagen_cooldown_reduction * 100.0,
+		"%",
+		" | Crit Bonus: ",
+		mutagen_crit_bonus,
+		"%",
+		" | Evasion Bonus: ",
+		mutagen_evasion_bonus,
 		"%"
 	)
 
@@ -180,6 +223,8 @@ func configure_mutagen_manager(manager: RunMutagenManager) -> void:
 			mutagen_hp_bonus = 0.0
 			mutagen_speed_bonus = 0.0
 			mutagen_cooldown_reduction = 0.0
+			mutagen_crit_bonus = 0.0
+			mutagen_evasion_bonus = 0.0
 			_refresh_max_health_from_mutagens()
 			push_warning("DEEBO: Mutagen manager is null.")
 			return
@@ -202,20 +247,34 @@ func _on_mutagens_changed() -> void:
 func get_modified_attack_damage(base_damage: float) -> float:
 
 	var attack_bonus: float = build_attack - base_build_attack
+
 	var final_damage: float = maxf(
-		0.0,
-		base_damage + attack_bonus + mutagen_attack_bonus
+			0.0,
+			base_damage + attack_bonus + mutagen_attack_bonus
 	)
+
+	var critical_chance := clampf(
+			mutagen_crit_bonus,
+			0.0,
+			50.0
+	)
+
+	var is_critical := randf() * 100.0 < critical_chance
+
+	if is_critical:
+			final_damage *= 1.5
 
 	print(
 		"DEEBO DAMAGE CALC | Base: ",
 		base_damage,
-		" | Build Attack: ",
-		build_attack,
-		" | Base Attack: ",
-		base_build_attack,
-		" | Bonus: ",
+		" | Build Bonus: ",
 		attack_bonus,
+		" | Mutagen Attack: ",
+		mutagen_attack_bonus,
+		" | Crit Chance: ",
+		critical_chance,
+		"% | Critical: ",
+		is_critical,
 		" | Final: ",
 		final_damage
 	)
@@ -282,6 +341,24 @@ func _physics_process(delta: float) -> void:
 func take_damage(amount: float, attacker: Node3D = null) -> void:
 
 	if combat_disabled or is_dead or amount <= 0.0:
+		return
+
+	# Roll Deebo's equipped mutagen evasion chance.
+	var evasion_chance := clampf(
+		mutagen_evasion_bonus,
+		0.0,
+		50.0
+	)
+
+	var did_evade := randf() * 100.0 < evasion_chance
+
+	if did_evade:
+		print(
+			"DEEBO EVADED HIT | Chance: ",
+			evasion_chance,
+			"% | Incoming Damage: ",
+			amount
+		)
 		return
 
 	# Combine permanent build defense and equipped mutagen defense.
