@@ -95,13 +95,13 @@ func load_mutagens() -> void:
 	# Instinct
 	# ==================================================
 
-	_add_mutagen(
-		"res://Data/Mutagens/Instinct/InstinctI.tres"
-	)
+	#_add_mutagen(
+		#"res://Data/Mutagens/Instinct/InstinctI.tres"
+	#)
 # add back
-	_add_mutagen(
-		"res://Data/Mutagens/Instinct/EvasionI.tres"
-	)
+	#_add_mutagen(
+		#"res://Data/Mutagens/Instinct/EvasionI.tres"
+	#)
 
 	#_add_mutagen(
 		#"res://Data/Mutagens/Instinct/EvasionII.tres"
