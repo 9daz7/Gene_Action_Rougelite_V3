@@ -32,6 +32,7 @@ var dash_cooldown_timer: float = 0.0
 
 var can_attack: bool = true
 var is_melee_attacking: bool = false
+var attack_input_allowed: bool = false
 
 var facing_direction: Vector3 = Vector3.FORWARD
 
@@ -282,6 +283,15 @@ func set_controls_enabled(enabled: bool) -> void:
 		is_crouching = false
 
 
+func _unhandled_input(event: InputEvent) -> void:
+
+	if not controls_enabled or is_dead:
+		return
+
+	if event.is_action_pressed("player_attack"):
+		attack_input_allowed = true
+
+
 func _physics_process(delta: float) -> void:
 
 	if protect_timer > 0.0:
@@ -391,10 +401,14 @@ func _physics_process(delta: float) -> void:
 		if combo_timer <= 0.0:
 			combo_step = 0
 
-	if Input.is_action_pressed("player_attack") \
-			and can_attack \
-			and not is_dashing \
-			and combat_controller != null:
+	if not Input.is_action_pressed("player_attack"):
+		attack_input_allowed = false
+
+	if attack_input_allowed \
+		and Input.is_action_pressed("player_attack") \
+		and can_attack \
+		and not is_dashing \
+		and combat_controller != null:
 
 		if combat_controller.player_position \
 				== ActionCombatController3D.CombatPosition.FRONT:

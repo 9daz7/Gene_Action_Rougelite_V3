@@ -141,11 +141,12 @@ theme_override_font_sizes/font_size = 12
 text = "      "
 horizontal_alignment = 1
 
-[node name="AmmoSelector" type="Button" parent="UI" unique_id=1477201021]
+[node name="InventoryButton" type="Button" parent="UI" unique_id=1477201021]
 layout_mode = 0
 offset_left = 249.0
 offset_top = 965.0
 offset_right = 332.0
 offset_bottom = 1007.0
 theme_override_font_sizes/font_size = 12
-text = "Q< Ammo >E"
+text = "Inventory
+[I]"

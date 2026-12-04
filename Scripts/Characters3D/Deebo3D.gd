@@ -219,7 +219,7 @@ func get_modified_attack_damage(base_damage: float) -> float:
 
 	var final_damage: float = maxf(
 			0.0,
-			base_damage + attack_bonus + mutagen_attack_bonus
+			base_damage + attack_bonus + mutagen_attack_bonus + potion_attack_bonus
 	)
 
 	var critical_chance := clampf(
@@ -333,7 +333,7 @@ func take_damage(amount: float, attacker: Node3D = null) -> void:
 	# Combine permanent build defense and equipped mutagen defense.
 	var total_defense := maxf(
 		0.0,
-		build_defense + mutagen_defense_bonus
+		build_defense + mutagen_defense_bonus + potion_defense_bonus
 	)
 
 	# Convert defense into percentage-based damage mitigation.
