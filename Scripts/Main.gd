@@ -518,6 +518,8 @@ func _on_return_home_requested() -> void:
 	# Return To Hub
 	# ==================================================
 
+# R.I.P Grandpa Wayne
+
 	print(
 		"Returning to HubWorld."
 	)
