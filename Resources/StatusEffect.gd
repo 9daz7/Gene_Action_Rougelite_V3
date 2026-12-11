@@ -60,13 +60,6 @@ func apply(target: AnimalBase):
 				true
 			)
 
-			BattleLog.add_message(
-				"%s took %d poison damage!" % [
-					target.name,
-					get_total_power()
-				]
-			)
-
 		Type.BLEED:
 			target.take_damage(
 				get_total_power(),
@@ -74,25 +67,11 @@ func apply(target: AnimalBase):
 				true
 			)
 
-			BattleLog.add_message(
-				"%s took %d bleed damage!" % [
-					target.name,
-					get_total_power()
-				]
-			)
-
 		Type.BURN:
 			target.take_damage(
 				get_total_power(),
 				null,
 				true
-			)
-
-			BattleLog.add_message(
-				"%s took %d burn damage!" % [
-					target.name,
-					get_total_power()
-				]
 			)
 
 		Type.HEAL:
@@ -224,13 +203,6 @@ func process_turn(target: AnimalBase):
 
 			var damage := get_total_power()
 
-			BattleLog.add_message(
-				"%s took %d poison damage!" % [
-					target.name,
-					damage
-				]
-			)
-
 			target.take_status_damage(
 				damage
 			)
@@ -239,13 +211,6 @@ func process_turn(target: AnimalBase):
 		Type.BLEED:
 
 			var damage := get_total_power()
-
-			BattleLog.add_message(
-				"%s took %d bleed damage!" % [
-					target.name,
-					damage
-				]
-			)
 
 			target.take_status_damage(
 				damage
@@ -256,13 +221,6 @@ func process_turn(target: AnimalBase):
 
 			var damage := get_total_power()
 
-			BattleLog.add_message(
-				"%s took %d burn damage!" % [
-					target.name,
-					damage
-				]
-			)
-
 			target.take_status_damage(
 				damage,
 			)
@@ -270,13 +228,6 @@ func process_turn(target: AnimalBase):
 		Type.ELECTRIC:
 
 			var damage := 1
-
-			BattleLog.add_message(
-				"%s took %d electric damage!" % [
-					target.name,
-					damage
-				]
-			)
 
 			target.take_status_damage(
 				damage
@@ -293,10 +244,6 @@ func process_turn(target: AnimalBase):
 
 				target.stunned = true
 
-				BattleLog.add_message(
-					"%s was stunned!" % target.name
-				)
-
 				print(
 					target.name,
 					" was stunned by Electric."
@@ -308,13 +255,6 @@ func process_turn(target: AnimalBase):
 
 			target.heal(
 				healing
-			)
-
-			BattleLog.add_message(
-				"%s recovered %d HP!" % [
-					target.name,
-					healing
-				]
 			)
 
 		Type.MARK:

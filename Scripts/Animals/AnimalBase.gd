@@ -491,14 +491,6 @@ func take_damage(
 		damage_data
 	)
 
-	if damage_data.has("messages"):
-
-		for message in damage_data.messages:
-
-			BattleLog.add_message(
-				message
-			)
-
 	amount = damage_data.amount
 
 	# ==========================================
@@ -528,13 +520,6 @@ func take_damage(
 		amount,
 		" damage. HP:",
 		hp
-	)
-
-	BattleLog.add_message(
-		"%s took %d damage!" % [
-			name,
-			amount
-		]
 	)
 
 	trigger_passive_event(

@@ -144,10 +144,7 @@ var attack_hit_point: float = 1.0
 #
 	#if roll > hit_chance:
 #
-		#BattleLog.add_message(
-			#"But it missed!"
-		#)
-#
+
 		#user.trigger_passive_event(
 			#"attack_missed",
 			#{
@@ -203,10 +200,7 @@ var attack_hit_point: float = 1.0
 		#damage *= 2
 		#is_critical = true
 #
-		#BattleLog.add_message(
-			#"Critical hit!"
-		#)
-#
+
 		#user.trigger_passive_event(
 			#"critical_hit",
 			#{
