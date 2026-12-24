@@ -2782,6 +2782,8 @@ func reset_run() -> void:
 
 	run_mutagens.clear()
 
+	discard_unbrought_run_potions()
+
 	enemies_defeated = 0
 
 	if run_mutagen_manager != null:

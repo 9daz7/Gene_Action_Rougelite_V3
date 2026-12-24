@@ -385,12 +385,12 @@ func _on_run_defeated() -> void:
 	print("MAIN: RUN DEFEATED")
 	print("================================")
 
-	if is_instance_valid(death_screen):
+	run_manager.discard_unbrought_run_potions()
 
+	if is_instance_valid(death_screen):
 		death_screen.set_report(
 			run_manager.create_run_report()
 		)
-
 		death_screen.open()
 
 
