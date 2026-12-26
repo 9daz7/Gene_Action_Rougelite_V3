@@ -134,6 +134,7 @@ func _ready():
 	run_manager.load_room_pools()
 
 	mutagen_database.initialize()
+	potion_database.initialize()
 
 	_create_lab_hub()
 

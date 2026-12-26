@@ -58,3 +58,12 @@ func _add_potion(path: String) -> void:
 		"Loaded Potion:",
 		potion.potion_name
 	)
+
+
+func get_random_potion() -> PotionResource:
+
+	if all_potions.is_empty():
+		push_warning("PotionDatabase: No potions available for random reward.")
+		return null
+
+	return all_potions.pick_random()

@@ -29,6 +29,7 @@ const REWARD_BUTTON = preload("res://Scenes/UI/RewardButton.tscn")
 # ==================================================
 
 var run_manager: RunManager = null
+var potion_database: PotionDatabase = null
 var selected_reward = null
 
 var player_character: CharacterBody3D = null
@@ -70,6 +71,14 @@ func open(
 	player_character = player_ref
 	deebo_character = deebo_ref
 
+	potion_database = get_node_or_null(
+		"/root/Main/Managers/PotionDatabase"
+	) as PotionDatabase
+
+	if potion_database == null:
+		push_error("TreasureRoom_UI: PotionDatabase not found.")
+		return
+
 	show()
 	selected_reward = null
 	continue_button.disabled = true
@@ -90,7 +99,6 @@ func close():
 func _create_test_rewards() -> void:
 
 	for child in reward_container.get_children():
-
 		child.queue_free()
 
 	var rewards = [
@@ -104,6 +112,23 @@ func _create_test_rewards() -> void:
 			"heal": 15,
 		},
 	]
+
+	# --------------------------------------------------
+	# Random Potion
+	# --------------------------------------------------
+
+	var random_potion := potion_database.get_random_potion()
+
+	if random_potion != null:
+		rewards.append({
+			"text": "Potion: " + random_potion.potion_name,
+			"gold": 0,
+			"potion": random_potion,
+		})
+
+	# --------------------------------------------------
+	# Create Reward Buttons
+	# --------------------------------------------------
 
 	for reward in rewards:
 		var button = REWARD_BUTTON.instantiate()
@@ -208,3 +233,28 @@ func _apply_reward() -> void:
 			deebo_character.call("heal", heal_amount)
 		else:
 			push_warning("Treasure reward: Deebo reference is missing.")
+
+		# --------------------------------------------------
+		# Run-Found Potion
+		# --------------------------------------------------
+
+		var potion := selected_reward.get("potion") as PotionResource
+
+		if potion != null:
+
+			var added := run_manager.add_potion_to_run(
+				potion,
+				false
+			)
+
+			if added:
+				print(
+					"Treasure potion gained:",
+					potion.potion_name
+				)
+			else:
+				push_warning(
+					"Treasure reward: Potion pocket full. "
+					+ potion.potion_name
+					+ " could not be collected."
+				)
