@@ -184,7 +184,6 @@ func _apply_reward() -> void:
 		return
 
 	if run_manager == null:
-
 		push_error(
 			"TreasureRoom_UI: RunManager is missing."
 		)
@@ -200,7 +199,6 @@ func _apply_reward() -> void:
 	)
 
 	if gold_amount > 0:
-
 		run_manager.add_gold(
 			gold_amount
 		)
@@ -234,27 +232,27 @@ func _apply_reward() -> void:
 		else:
 			push_warning("Treasure reward: Deebo reference is missing.")
 
-		# --------------------------------------------------
-		# Run-Found Potion
-		# --------------------------------------------------
+	# --------------------------------------------------
+	# Run-Found Potion
+	# --------------------------------------------------
 
-		var potion := selected_reward.get("potion") as PotionResource
+	var potion := selected_reward.get("potion") as PotionResource
 
-		if potion != null:
+	if potion != null:
 
-			var added := run_manager.add_potion_to_run(
-				potion,
-				false
+		var added := run_manager.add_potion_to_run(
+			potion,
+			false
+		)
+
+		if added:
+			print(
+				"Treasure potion gained:",
+				potion.potion_name
 			)
-
-			if added:
-				print(
-					"Treasure potion gained:",
-					potion.potion_name
-				)
-			else:
-				push_warning(
-					"Treasure reward: Potion pocket full. "
-					+ potion.potion_name
-					+ " could not be collected."
-				)
+		else:
+			push_warning(
+				"Treasure reward: Potion pocket full. "
+				+ potion.potion_name
+				+ " could not be collected."
+			)
