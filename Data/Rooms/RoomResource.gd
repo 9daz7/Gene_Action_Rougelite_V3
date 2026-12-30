@@ -53,6 +53,12 @@ enum RoomType {
 
 @export var lab_data: LabResource
 
+# ==================================================
+# Reward Pools
+# ==================================================
+
+@export var event_reward_pool: EventRewardPool = null
+
 
 # ==================================================
 # Room State
