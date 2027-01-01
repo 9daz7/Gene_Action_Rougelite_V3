@@ -2,10 +2,12 @@
 
 [ext_resource type="PackedScene" uid="uid://2l1pp4bedxqy" path="res://Scenes/Rooms/EventRoom3D.tscn" id="1_6cttb"]
 [ext_resource type="Script" uid="uid://0k05qgpjl5gm" path="res://Data/Rooms/RoomResource.gd" id="1_ec82b"]
+[ext_resource type="Resource" uid="uid://c43mf02s3epf7" path="res://Data/Rewards/Events/BasicEventRewards.tres" id="1_hxp33"]
 
 [resource]
 script = ExtResource("1_ec82b")
 room_type = 5
 room_name = "Event Room"
 room_scene = ExtResource("1_6cttb")
+event_reward_pool = ExtResource("1_hxp33")
 metadata/_custom_type_script = "uid://0k05qgpjl5gm"

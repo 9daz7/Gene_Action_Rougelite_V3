@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="EventRewardPool" format=3 uid="uid://c43mf02s3epf7"]
+
+[ext_resource type="Script" uid="uid://di1uyliss77cl" path="res://Scripts/Rewards/EventRewardGroup.gd" id="1_hsrx2"]
+[ext_resource type="Script" uid="uid://df7ijlh6uhj3l" path="res://Scripts/Rewards/EventRewardPool.gd" id="2_notu7"]
+[ext_resource type="Script" uid="uid://brub7k7p4t32u" path="res://Scripts/Rewards/EventRewardEntry.gd" id="2_yrd7i"]
+[ext_resource type="Resource" uid="uid://blyn3d3872li3" path="res://Data/Potions/SmallHealthPotion.tres" id="3_mduq0"]
+[ext_resource type="Resource" uid="uid://c8st40ngw4jf6" path="res://Data/Potions/LargeHealthPotion.tres" id="4_wennd"]
+[ext_resource type="Resource" uid="uid://dbfc71wksmfh3" path="res://Data/Potions/AttackPotion.tres" id="5_2eu17"]
+[ext_resource type="Resource" uid="uid://cegyfnkotqyv3" path="res://Data/Potions/DefensePotion.tres" id="6_08u2l"]
+[ext_resource type="Resource" uid="uid://csrmikraebodv" path="res://Data/Potions/SpeedPotion.tres" id="7_ulwuy"]
+
+[sub_resource type="Resource" id="Resource_rbqqj"]
+script = ExtResource("2_yrd7i")
+minimum_amount = 10
+maximum_amount = 30
+metadata/_custom_type_script = "uid://brub7k7p4t32u"
+
+[sub_resource type="Resource" id="Resource_crwf6"]
+script = ExtResource("1_hsrx2")
+group_name = "Guaranteed Gold"
+selection_mode = 0
+rewards = Array[ExtResource("2_yrd7i")]([SubResource("Resource_rbqqj")])
+metadata/_custom_type_script = "uid://di1uyliss77cl"
+
+[sub_resource type="Resource" id="Resource_ccy0v"]
+script = ExtResource("2_yrd7i")
+reward_type = 1
+reward_resource = ExtResource("3_mduq0")
+metadata/_custom_type_script = "uid://brub7k7p4t32u"
+
+[sub_resource type="Resource" id="Resource_mduq0"]
+script = ExtResource("2_yrd7i")
+reward_type = 1
+reward_resource = ExtResource("4_wennd")
+metadata/_custom_type_script = "uid://brub7k7p4t32u"
+
+[sub_resource type="Resource" id="Resource_wennd"]
+script = ExtResource("2_yrd7i")
+reward_type = 1
+reward_resource = ExtResource("5_2eu17")
+metadata/_custom_type_script = "uid://brub7k7p4t32u"
+
+[sub_resource type="Resource" id="Resource_2eu17"]
+script = ExtResource("2_yrd7i")
+reward_type = 1
+reward_resource = ExtResource("6_08u2l")
+metadata/_custom_type_script = "uid://brub7k7p4t32u"
+
+[sub_resource type="Resource" id="Resource_08u2l"]
+script = ExtResource("2_yrd7i")
+reward_type = 1
+reward_resource = ExtResource("7_ulwuy")
+metadata/_custom_type_script = "uid://brub7k7p4t32u"
+
+[sub_resource type="Resource" id="Resource_af7vw"]
+script = ExtResource("1_hsrx2")
+group_name = "Potion Reward"
+rewards = Array[ExtResource("2_yrd7i")]([SubResource("Resource_ccy0v"), SubResource("Resource_mduq0"), SubResource("Resource_wennd"), SubResource("Resource_2eu17"), SubResource("Resource_08u2l")])
+metadata/_custom_type_script = "uid://di1uyliss77cl"
+
+[resource]
+script = ExtResource("2_notu7")
+reward_groups = Array[ExtResource("1_hsrx2")]([SubResource("Resource_crwf6"), SubResource("Resource_af7vw")])
+metadata/_custom_type_script = "uid://df7ijlh6uhj3l"

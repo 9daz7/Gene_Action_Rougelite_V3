@@ -2,6 +2,9 @@ extends CanvasLayer
 class_name ActionBattleUI
 
 
+signal event_potion_dropped(potion: PotionResource)
+
+
 # ==================================================
 # References
 # ==================================================
@@ -37,6 +40,7 @@ var target_container: HBoxContainer
 var inventory_status_label: Label
 
 var selected_potion_slot: int = -1
+var event_potion_drop_mode: bool = false
 
 
 # ==================================================
@@ -361,9 +365,174 @@ func _refresh_inventory() -> void:
 		potion_list.add_child(empty_label)
 
 
+# ==================================================
+# Event Reward Potion Drop Mode
+# ==================================================
+
+func begin_event_potion_drop() -> void:
+
+	event_potion_drop_mode = true
+
+	selected_potion_slot = -1
+	target_container.hide()
+
+	inventory_status_label.text = (
+		"Your run pocket is full. "
+		+ "Select a potion to drop for the event reward."
+	)
+
+
+func cancel_event_potion_drop() -> void:
+
+	event_potion_drop_mode = false
+	selected_potion_slot = -1
+	target_container.hide()
+
+	inventory_status_label.text = ""
+
+
+func _show_drop_confirmation() -> void:
+
+	for child in target_container.get_children():
+		child.queue_free()
+
+	target_container.show()
+
+	var prompt := Label.new()
+	prompt.text = "Drop this potion?"
+	target_container.add_child(prompt)
+
+	var drop_button := Button.new()
+	drop_button.text = "Drop Potion"
+	drop_button.pressed.connect(
+			_confirm_event_potion_drop
+	)
+	target_container.add_child(drop_button)
+
+	var cancel_button := Button.new()
+	cancel_button.text = "Back"
+	cancel_button.pressed.connect(
+			_cancel_drop_selection
+	)
+	target_container.add_child(cancel_button)
+
+
+func _cancel_drop_selection() -> void:
+
+	selected_potion_slot = -1
+	target_container.hide()
+
+	inventory_status_label.text = (
+		"Select a potion to drop for the event reward."
+	)
+
+
+func _confirm_event_potion_drop() -> void:
+
+	if not event_potion_drop_mode:
+		return
+
+	if selected_potion_slot < 0:
+		return
+
+	var potion := run_manager.remove_potion_from_run(
+		selected_potion_slot
+	)
+
+	if potion == null:
+		inventory_status_label.text = (
+			"Potion is no longer available."
+		)
+		selected_potion_slot = -1
+		target_container.hide()
+		_refresh_inventory()
+		return
+
+	event_potion_drop_mode = false
+	selected_potion_slot = -1
+	target_container.hide()
+
+	_refresh_inventory()
+
+	inventory_status_label.text = (
+		"Dropped "
+		+ potion.potion_name
+		+ ". Event reward received."
+	)
+
+	event_potion_dropped.emit(potion)
+
+
+#func _select_potion(slot_index: int) -> void:
+#
+	#selected_potion_slot = slot_index
+#
+	#if event_potion_drop_mode:
+#
+		#var potions := run_manager.get_run_potions()
+#
+		#if slot_index < 0 or slot_index >= potions.size():
+			#return
+#
+		#if potions[slot_index] == null:
+			#return
+#
+		#inventory_status_label.text = (
+			#"Selected: "
+			#+ potions[slot_index].potion_name
+		#)
+#
+		#_show_drop_confirmation()
+		#return
+#
+	#for child in target_container.get_children():
+		#child.queue_free()
+#
+	#target_container.show()
+#
+	#var prompt := Label.new()
+	#prompt.text = "Use on:"
+	#target_container.add_child(prompt)
+#
+	#var player_button := Button.new()
+	#player_button.text = "Player"
+	#player_button.pressed.connect(
+		#_use_selected_potion.bind(player)
+	#)
+	#target_container.add_child(player_button)
+#
+	#var deebo_button := Button.new()
+	#deebo_button.text = "Deebo"
+	#deebo_button.pressed.connect(
+		#_use_selected_potion.bind(deebo)
+	#)
+	#target_container.add_child(deebo_button)
+#
+	#inventory_status_label.text = (
+		#"Selected: "
+		#+ run_manager.get_run_potions()[slot_index].potion_name
+	#)
 func _select_potion(slot_index: int) -> void:
 
+	var potions := run_manager.get_run_potions()
+
+	if slot_index < 0 or slot_index >= potions.size():
+		return
+
+	if potions[slot_index] == null:
+		return
+
 	selected_potion_slot = slot_index
+
+	if event_potion_drop_mode:
+
+		inventory_status_label.text = (
+			"Selected: "
+			+ potions[slot_index].potion_name
+		)
+
+		_show_drop_confirmation()
+		return
 
 	for child in target_container.get_children():
 		child.queue_free()
@@ -390,7 +559,7 @@ func _select_potion(slot_index: int) -> void:
 
 	inventory_status_label.text = (
 		"Selected: "
-		+ run_manager.get_run_potions()[slot_index].potion_name
+		+ potions[slot_index].potion_name
 	)
 
 

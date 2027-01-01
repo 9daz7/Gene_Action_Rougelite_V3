@@ -30,6 +30,7 @@ const EVENT_UI_SCENE = preload(
 
 var room_manager: RoomManager = null
 #var run_manager: RunManager = null
+var event_reward_manager: EventRewardManager = EventRewardManager.new()
 
 
 # ==================================================
@@ -37,6 +38,7 @@ var room_manager: RoomManager = null
 # ==================================================
 
 var event_ui: EventRoom_UI = null
+var event_reward_pool: EventRewardPool = null
 
 var previous_mouse_mode: Input.MouseMode = (
 	Input.MOUSE_MODE_VISIBLE
@@ -64,6 +66,28 @@ func _ready() -> void:
 	if not is_instance_valid(run_manager):
 		push_error("EventRoom3D: RunManager is missing.")
 		return
+
+	# --------------------------------------------------
+	# Event Reward Pool
+	# --------------------------------------------------
+
+	if room_resource == null:
+		push_error(
+                "EventRoom3D: RoomResource was not configured."
+		)
+		return
+
+	event_reward_pool = room_resource.event_reward_pool
+
+	if event_reward_pool == null:
+		push_warning(
+                "EventRoom3D: This room has no reward pool assigned."
+		)
+	else:
+		print(
+				"EVENT REWARD POOL LOADED: ",
+				event_reward_pool.pool_name
+		)
 
 	if not is_instance_valid(action_battle_ui):
 		push_error("EventRoom3D: ActionBattleUI is missing.")
@@ -148,7 +172,20 @@ func _on_event_interacted() -> void:
 	previous_mouse_mode = Input.mouse_mode
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
-	event_ui.open(run_manager)
+# --------------------------------------------------
+# TEST EVENT REWARD GENERATION
+# --------------------------------------------------
+
+	var generated_rewards: Array[Dictionary] = (
+		event_reward_manager.generate_rewards(event_reward_pool)
+	)
+
+	print("GENERATED EVENT REWARDS: ", generated_rewards)
+
+	event_ui.open(
+		run_manager,
+		generated_rewards
+	)
 
 
 # ==================================================

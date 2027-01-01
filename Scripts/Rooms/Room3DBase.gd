@@ -20,7 +20,7 @@ var player: CharacterBody3D = null
 var deebo: CharacterBody3D = null
 
 var run_manager: RunManager = null
-
+var room_resource: RoomResource = null
 var room_exits: Array[RoomExit3D] = []
 
 
@@ -48,6 +48,10 @@ func configure_party(
 
 	_setup_party_references()
 	_configure_enemy_references()
+
+
+func configure_room_resource(room_ref: RoomResource) -> void:
+	room_resource = room_ref
 
 
 func _setup_party_references() -> void:

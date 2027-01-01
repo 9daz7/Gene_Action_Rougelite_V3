@@ -412,6 +412,13 @@ func open_room_scene(room: RoomResource) -> void:
 				_on_active_room_run_defeated
 			)
 
+	# --------------------------------------------------
+	# Configure Room Resource
+	# --------------------------------------------------
+
+	if active_room_scene.has_method("configure_room_resource"):
+		active_room_scene.configure_room_resource(room)
+
 	get_tree().current_scene.add_child(
 		active_room_scene
 	)
